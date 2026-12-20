@@ -3,3 +3,4 @@ __pycache__/
 .env
 docs/_preview.html
 .DS_Store
+data/_dashboard.png

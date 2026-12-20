@@ -13,7 +13,7 @@ import os
 import sys
 from datetime import datetime
 
-from air import analysis, config, dashboard, sources, storage, telegram
+from air import snapshot, analysis, config, dashboard, sources, storage, telegram
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(ROOT, "docs")
@@ -129,7 +129,11 @@ def main():
     if mode in SLOTS:
         text = telegram.daily_message(r, url, mode)
         print("\n" + text + "\n")
-        if not args.no_send and telegram.send(text):
+        shot = None
+        if not args.no_send:
+            shot = snapshot.capture(os.path.join(DOCS, "index.html"),
+                                    os.path.join(ROOT, "data", "_dashboard.png"))
+        if not args.no_send and telegram.send_report(text, shot):
             state["last_%s_date" % mode] = today
             state["last_sent_pm25"] = r["pm25"]
     else:

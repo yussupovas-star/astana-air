@@ -117,3 +117,53 @@ def send(text):
         return False
     print("Telegram: отправлено" if ok else "Telegram: API вернул ошибку")
     return bool(ok)
+
+
+CAPTION_LIMIT = 1024  # лимит подписи к фото в Telegram (видимые символы)
+
+
+def _visible_len(text):
+    import re
+    return len(html.unescape(re.sub(r"<[^>]+>", "", text)))
+
+
+def send_photo(path, caption):
+    """Фото со сводкой в подписи. Если текст длиннее лимита подписи —
+    фото с короткой подписью, затем текст отдельным сообщением."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat:
+        print("Telegram: нет TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID — сообщение не отправлено.")
+        return False
+    long_text = _visible_len(caption) > CAPTION_LIMIT
+    fields = {"chat_id": chat, "parse_mode": "HTML",
+              "caption": "Дашборд — воздух в Астане" if long_text else caption}
+    boundary = "----astanaair%s" % os.urandom(8).hex()
+    body = b""
+    for k, v in fields.items():
+        body += ("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n"
+                 % (boundary, k, v)).encode()
+    with open(path, "rb") as f:
+        img = f.read()
+    body += ("--%s\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"dashboard.png\"\r\n"
+             "Content-Type: image/png\r\n\r\n" % boundary).encode() + img + b"\r\n"
+    body += ("--%s--\r\n" % boundary).encode()
+    req = urllib.request.Request("https://api.telegram.org/bot%s/sendPhoto" % token, data=body,
+                                 headers={"Content-Type": "multipart/form-data; boundary=%s" % boundary})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            ok = json.loads(resp.read().decode()).get("ok")
+    except Exception as e:  # не печатаем URL: в нём токен
+        print("Telegram: ошибка отправки фото (%s %s)" % (type(e).__name__, getattr(e, "code", "")))
+        return False
+    print("Telegram: фото отправлено" if ok else "Telegram: API вернул ошибку на фото")
+    if ok and long_text:
+        return send(caption)
+    return bool(ok)
+
+
+def send_report(text, photo_path=None):
+    """Сводка: со скриншотом, если он есть; при любой проблеме с фото — просто текст."""
+    if photo_path and send_photo(photo_path, text):
+        return True
+    return send(text)
