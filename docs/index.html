@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f9d55">
+<title>Воздух в Астане: 5 мкг/м³ — Чисто</title>
+<style>
+:root { --ink:#16181d; --mut:#646b78; --line:#e4e6eb; --card:#fff; --page:#f3f4f7; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--ink); background:var(--page); }
+a { color:#1d5fd1; }
+.hero { background:#1f9d55; color:#ffffff; padding:22px 18px 26px; padding-top:max(22px, env(safe-area-inset-top)); }
+.wrap { max-width:860px; margin:0 auto; }
+.city { font-size:15px; opacity:.85; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.big { display:flex; align-items:flex-end; gap:14px; margin-top:10px; flex-wrap:wrap; }
+.val { font-size:84px; font-weight:800; line-height:.9; letter-spacing:-2px; }
+.unit { font-size:15px; opacity:.85; padding-bottom:8px; }
+.lvl { font-size:26px; font-weight:700; margin-top:10px; }
+.times { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+.times div { background:rgba(255,255,255,.2); border-radius:12px; padding:8px 12px; font-size:14px; }
+.times b { font-size:22px; display:block; }
+.sub { font-size:13px; opacity:.85; margin-top:12px; }
+main { padding:14px 12px 40px; }
+.card { background:var(--card); border-radius:16px; padding:16px; margin:0 0 12px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+h2 { font-size:17px; margin:0 0 10px; }
+.advice { margin:0; padding-left:20px; } .advice li { margin:4px 0; }
+.risk { border-left:6px solid; } .risk-high { border-color:#d62828; background:#fff1f1; }
+.risk-mod { border-color:#f07b16; background:#fff7ef; } .risk-low { border-color:#1f9d55; }
+.small,small { font-size:12.5px; } .muted { color:var(--mut); }
+table { width:100%; border-collapse:collapse; }
+td,th { padding:8px 4px; border-top:1px solid var(--line); vertical-align:top; text-align:left; }
+th { font-size:12px; color:var(--mut); font-weight:600; border-top:0; }
+td small { display:block; color:var(--mut); }
+.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.bad { color:#c01f1f; font-weight:700; } .warn { color:#b75f00; font-weight:700; } .okv { color:#1f9d55; }
+.fcs-row { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+.fc { border-radius:12px; padding:10px 8px; text-align:center; }
+.fcd { font-size:13px; font-weight:600; } .fcv { font-size:28px; font-weight:800; } .fcs { font-size:11px; opacity:.9; }
+.chart { width:100%; height:auto; display:block; }
+.chart .grid { stroke:#e9ebef; stroke-width:1; } .chart .ax { font-size:17px; fill:#7b818c; }
+.chart .norm { stroke:#555; stroke-dasharray:4 3; stroke-width:1; } .chart .normt { font-size:16px; fill:#444; }
+.chart .now { stroke:#16181d; stroke-width:1; stroke-dasharray:2 2; }
+.chart .model { fill:none; stroke:#3b4a66; stroke-width:1.6; } .chart .fut { stroke-dasharray:5 4; opacity:.75; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--mut); margin-top:8px; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+.chip { display:inline-block; min-width:46px; text-align:center; border-radius:9px; padding:3px 8px; font-weight:800; margin-right:10px; }
+.stations { list-style:none; margin:0; padding:0; } .stations li { display:flex; align-items:center; padding:7px 0; border-top:1px solid var(--line); }
+.stations li:first-child { border-top:0; } .stn small { display:block; color:var(--mut); }
+.days { list-style:none; padding:0; margin:0; }
+.days li { display:grid; grid-template-columns:96px 1fr 38px 92px; gap:8px; align-items:center; padding:4px 0; font-size:14px; }
+.bar { background:#eef0f3; border-radius:6px; height:12px; overflow:hidden; } .bar i { display:block; height:100%; border-radius:6px; }
+.dv { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; } .dk { color:var(--mut); font-size:12px; }
+.sources { list-style:none; margin:0; padding:0; } .sources li { padding:9px 0; border-top:1px solid var(--line); }
+.sources li:first-child { border-top:0; } .sources small { display:block; color:var(--mut); margin-top:2px; }
+.srow { display:flex; justify-content:space-between; gap:12px; align-items:baseline; } .srow .num { font-weight:700; }
+.warnbox { background:#fff7e6; border:1px solid #f3d18b; border-radius:10px; padding:10px 12px; font-size:14px; }
+footer { font-size:12.5px; color:var(--mut); padding:4px 6px; }
+@media (max-width:560px) {
+  .val { font-size:72px; } .lvl { font-size:22px; }
+  .fcs-row { grid-template-columns:repeat(3,1fr); }
+  .days li { grid-template-columns:84px 1fr 32px; } .dk { display:none; }
+  td,th { padding:7px 2px; }
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="city"><span><b>Воздух в Астане</b> · 21 дек 01:24</span><span>-13°C, ветер 4,0 м/с</span></div>
+  <div class="big"><div class="val">5</div><div class="unit">мкг/м³ PM2.5<br>AQI (США) 30 · хороший</div></div>
+  <div class="lvl">Чисто</div>
+  <div class="times">
+    <div><b>×0,4</b>нормы ВОЗ (15)</div>
+    <div><b>×0,2</b>ПДК РК сут. (35)</div>
+  </div>
+  <div class="sub">За 24 ч по модели в среднем 13 мкг/м³<br>Основа: модель Open-Meteo/CAMS (замеров станций нет)</div>
+</div></header>
+<main class="wrap">
+  <section class="card"><h2>Что делать</h2><ul class="advice"><li>Можно проветривать и гулять без ограничений.</li></ul></section>
+  <section class="card risk risk-high"><h2>Риск смога (инверсия)</h2><div>Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.</div><div class="small muted">ближайшие 24 ч: часов штиля 9, мин. -19°C</div></section>
+  <section class="card"><h2>Прогноз PM2.5 (модель, среднее за день)</h2><div class="fcs-row"><div class="fc" style="background:#1f9d55;color:#ffffff"><div class="fcd">Сегодня</div><div class="fcv">6</div><div class="fcs">макс 12 · ×0,4 ВОЗ</div></div><div class="fc" style="background:#1f9d55;color:#ffffff"><div class="fcd">Завтра</div><div class="fcv">14</div><div class="fcs">макс 26 · ×0,9 ВОЗ</div></div><div class="fc" style="background:#1f9d55;color:#ffffff"><div class="fcd">Ср</div><div class="fcv">7</div><div class="fcs">макс 12 · ×0,4 ВОЗ</div></div><div class="fc" style="background:#1f9d55;color:#ffffff"><div class="fcd">Чт</div><div class="fcv">6</div><div class="fcs">макс 10 · ×0,4 ВОЗ</div></div><div class="fc" style="background:#1f9d55;color:#ffffff"><div class="fcd">Пт</div><div class="fcv">7</div><div class="fcs">макс 10 · ×0,5 ВОЗ</div></div></div>
+    <p class="small muted">Прогноз Open-Meteo/CAMS. Модель зимой часто занижает локальный смог, ориентируйтесь на тенденцию.</p></section>
+  <section class="card"><h2>7 дней и прогноз</h2><svg viewBox="0 0 720 320" class="chart" role="img" aria-label="PM2.5 за 7 дней и прогноз">
+<rect x="44" y="252.0" width="668" height="34.0" fill="#1f9d55" opacity=".13"/>
+<rect x="44" y="206.7" width="668" height="45.3" fill="#f2c200" opacity=".13"/>
+<rect x="44" y="161.3" width="668" height="45.3" fill="#f07b16" opacity=".13"/>
+<rect x="44" y="14.0" width="668" height="147.3" fill="#d62828" opacity=".13"/>
+<line x1="44" x2="712" y1="286.0" y2="286.0" class="grid"/>
+<text x="40" y="292.0" class="ax" text-anchor="end">0</text>
+<line x1="44" x2="712" y1="240.7" y2="240.7" class="grid"/>
+<text x="40" y="246.7" class="ax" text-anchor="end">20</text>
+<line x1="44" x2="712" y1="195.3" y2="195.3" class="grid"/>
+<text x="40" y="201.3" class="ax" text-anchor="end">40</text>
+<line x1="44" x2="712" y1="150.0" y2="150.0" class="grid"/>
+<text x="40" y="156.0" class="ax" text-anchor="end">60</text>
+<line x1="44" x2="712" y1="104.7" y2="104.7" class="grid"/>
+<text x="40" y="110.7" class="ax" text-anchor="end">80</text>
+<line x1="44" x2="712" y1="59.3" y2="59.3" class="grid"/>
+<text x="40" y="65.3" class="ax" text-anchor="end">100</text>
+<line x1="44" x2="712" y1="14.0" y2="14.0" class="grid"/>
+<text x="40" y="20.0" class="ax" text-anchor="end">120</text>
+<line x1="44" x2="712" y1="252.0" y2="252.0" class="norm"/>
+<text x="48" y="249.0" class="normt">ВОЗ 15</text>
+<line x1="44" x2="712" y1="206.7" y2="206.7" class="norm"/>
+<text x="48" y="203.7" class="normt">ПДК РК 35</text>
+<line x1="101.2" x2="101.2" y1="14" y2="286" class="grid"/>
+<text x="131.5" y="310" class="ax" text-anchor="middle">15.12</text>
+<line x1="161.9" x2="161.9" y1="14" y2="286" class="grid"/>
+<text x="192.3" y="310" class="ax" text-anchor="middle">16.12</text>
+<line x1="222.6" x2="222.6" y1="14" y2="286" class="grid"/>
+<text x="253.0" y="310" class="ax" text-anchor="middle">17.12</text>
+<line x1="283.4" x2="283.4" y1="14" y2="286" class="grid"/>
+<text x="313.7" y="310" class="ax" text-anchor="middle">18.12</text>
+<line x1="344.1" x2="344.1" y1="14" y2="286" class="grid"/>
+<text x="374.5" y="310" class="ax" text-anchor="middle">19.12</text>
+<line x1="404.8" x2="404.8" y1="14" y2="286" class="grid"/>
+<text x="435.2" y="310" class="ax" text-anchor="middle">20.12</text>
+<line x1="465.5" x2="465.5" y1="14" y2="286" class="grid"/>
+<text x="495.9" y="310" class="ax" text-anchor="middle">21.12</text>
+<line x1="526.3" x2="526.3" y1="14" y2="286" class="grid"/>
+<text x="556.6" y="310" class="ax" text-anchor="middle">22.12</text>
+<line x1="587.0" x2="587.0" y1="14" y2="286" class="grid"/>
+<text x="617.4" y="310" class="ax" text-anchor="middle">23.12</text>
+<line x1="647.7" x2="647.7" y1="14" y2="286" class="grid"/>
+<text x="678.1" y="310" class="ax" text-anchor="middle">24.12</text>
+<line x1="708.5" x2="708.5" y1="14" y2="286" class="grid"/>
+<text x="738.8" y="310" class="ax" text-anchor="middle">25.12</text>
+<line x1="469.1" x2="469.1" y1="14" y2="286" class="now"/>
+<text x="469.1" y="30" class="ax" text-anchor="middle">сейчас</text>
+<polyline points="45.5,269.9 48.0,269.0 50.6,268.5 53.1,268.5 55.6,268.3 58.2,264.5 60.7,259.9 63.2,256.8 65.8,257.4 68.3,260.6 70.8,262.0 73.4,264.5 75.9,264.0 78.4,261.7 80.9,259.0 83.5,254.9 86.0,250.4 88.5,244.7 91.1,239.3 93.6,236.6 96.1,233.6 98.7,233.0 101.2,236.6 103.7,238.4 106.2,238.9 108.8,237.3 111.3,234.8 113.8,230.5 116.4,224.3 118.9,232.3 121.4,202.8 124.0,211.4 126.5,198.7 129.0,189.2 131.5,184.7 134.1,180.1 136.6,172.9 139.1,163.1 141.7,150.5 144.2,145.7 146.7,130.7 149.3,111.9 151.8,93.8 154.3,79.7 156.9,65.5 159.4,54.8 161.9,57.5 164.4,65.5 167.0,76.6 169.5,89.7 172.0,101.3 174.6,152.7 177.1,152.0 179.6,142.5 182.2,127.8 184.7,117.6 187.2,147.3 189.7,159.1 192.3,163.6 194.8,163.4 197.3,160.7 199.9,178.1 202.4,188.1 204.9,174.7 207.5,169.0 210.0,164.1 212.5,161.6 215.0,165.4 217.6,173.6 220.1,184.7 222.6,199.0 225.2,209.4 227.7,215.3 230.2,218.2 232.8,218.9 235.3,213.5 237.8,212.3 240.4,200.8 242.9,181.1 245.4,163.4 247.9,168.6 250.5,171.8 253.0,178.3 255.5,184.9 258.1,184.2 260.6,176.3 263.1,164.3 265.7,128.2 268.2,123.9 270.7,120.8 273.2,122.3 275.8,131.9 278.3,148.2 280.8,172.4 283.4,200.3 285.9,222.1 288.4,235.9 291.0,244.3 293.5,248.6 296.0,249.1 298.5,247.9 301.1,237.9 303.6,223.4 306.1,211.0 308.7,208.3 311.2,211.9 313.7,219.1 316.3,221.4 318.8,219.6 321.3,218.9 323.9,209.8 326.4,188.3 328.9,180.4 331.4,177.2 334.0,177.7 336.5,182.9 339.0,190.1 341.6,199.0 344.1,210.7 346.6,220.3 349.2,227.1 351.7,231.6 354.2,233.6 356.7,237.0 359.3,237.9 361.8,235.0 364.3,231.8 366.9,231.1 369.4,235.0 371.9,241.3 374.5,247.9 377.0,252.7 379.5,255.2 382.0,256.1 384.6,256.5 387.1,252.2 389.6,251.8 392.2,250.2 394.7,249.3 397.2,250.0 399.8,250.9 402.3,252.9 404.8,255.6 407.4,257.2 409.9,257.7 412.4,257.4 414.9,257.2 417.5,253.8 420.0,253.6 422.5,251.1 425.1,249.1 427.6,248.4 430.1,250.0 432.7,253.1 435.2,253.6 437.7,253.4 440.2,253.6 442.8,253.6 445.3,254.5 447.8,257.7 450.4,259.0 452.9,259.9 455.4,261.5 458.0,263.6 460.5,265.4 463.0,268.1 465.5,271.5 468.1,273.8" class="model"/>
+<polyline points="468.1,273.8 470.6,275.3 473.1,276.5 475.7,277.2 478.2,278.1 480.7,278.1 483.3,275.6 485.8,271.7 488.3,269.7 490.9,269.7 493.4,272.2 495.9,273.8 498.4,273.3 501.0,272.2 503.5,270.8 506.0,266.1 508.6,261.5 511.1,259.0 513.6,262.4 516.2,268.8 518.7,274.0 521.2,275.6 523.7,276.0 526.3,277.4 528.8,277.6 531.3,276.9 533.9,276.3 536.4,275.6 538.9,274.4 541.5,272.2 544.0,264.0 546.5,251.1 549.0,238.4 551.6,233.4 554.1,226.8 556.6,235.2 559.2,240.4 561.7,242.3 564.2,244.7 566.8,247.9 569.3,248.8 571.8,248.1 574.4,246.6 576.9,245.7 579.4,245.7 581.9,250.4 584.5,254.9 587.0,259.5 589.5,262.2 592.1,264.7 594.6,265.6 597.1,270.6 599.7,275.3 602.2,276.0 604.7,273.8 607.2,271.0 609.8,269.5 612.3,269.5 614.8,272.2 617.4,273.3 619.9,273.8 622.4,273.5 625.0,273.5 627.5,273.3 630.0,273.1 632.5,272.9 635.1,271.9 637.6,271.5 640.1,271.7 642.7,271.9 645.2,273.1 647.7,274.7 650.3,276.0 652.8,276.5 655.3,276.7 657.9,276.7 660.4,276.9 662.9,276.7 665.4,275.1 668.0,273.5 670.5,273.3 673.0,274.2 675.6,273.1 678.1,272.6 680.6,272.4 683.2,272.4 685.7,271.5 688.2,270.1 690.7,268.1 693.3,269.5 695.8,268.5 698.3,267.4 700.9,265.8 703.4,264.0 705.9,263.1 708.5,264.5 711.0,266.1" class="model fut"/>
+<circle cx="469.1" cy="273.8" r="5" fill="#1f9d55" stroke="#fff" stroke-width="1"><title>21.12 01:24: 5 мкг/м³</title></circle>
+</svg>
+    <div class="legend"><span><i style="background:#1f9d55"></i>Чисто</span><span><i style="background:#f2c200"></i>Умеренно</span><span><i style="background:#f07b16"></i>Вредно для чувствительных</span><span><i style="background:#d62828"></i>Вредно</span><span><i style="background:#7a0c2e"></i>Очень опасно</span></div>
+    <p class="small muted">Линия — модель Open-Meteo (пунктир — прогноз), точки — главное значение на момент каждого запуска.</p></section>
+  <section class="card"><h2>Загрязнители сейчас</h2>
+    <table><tr><th></th><th class="num">мкг/м³</th><th class="num">ВОЗ</th><th class="num">ПДК РК</th></tr><tr><td><b>PM2.5</b><small>мелкая пыль и дым, проникает в лёгкие и кровь · главный показатель</small></td><td class="num">5,4</td><td class="num okv">×0,4</td><td class="num okv">×0,2</td></tr><tr><td><b>PM10</b><small>крупная пыль · модель</small></td><td class="num">5,7</td><td class="num okv">×0,1</td><td class="num okv">×0,1</td></tr><tr><td><b>NO₂</b><small>диоксид азота, выхлопы и ТЭЦ · модель</small></td><td class="num">4,0</td><td class="num okv">×0,2</td><td class="num okv">×0,1</td></tr><tr><td><b>SO₂</b><small>диоксид серы, сжигание угля · модель</small></td><td class="num">6,0</td><td class="num okv">×0,1</td><td class="num okv">×0,1</td></tr><tr><td><b>CO</b><small>угарный газ · модель</small></td><td class="num">199</td><td class="num okv">×0,0</td><td class="num okv">×0,1</td></tr></table>
+    <p class="small muted">Кратность к среднесуточным нормам: ВОЗ 2021 и ПДК РК (приказ ҚР ДСМ-70 от 02.08.2022).</p></section>
+  <section class="card"><h2>По районам</h2><p class="muted">Сейчас нет свежих данных по районам.</p><p class="muted small">AirKaz: в Астане 8 датчиков AirKaz, но ни один не присылает свежих данных.<br>WAQI: нет токена WAQI_TOKEN (бесплатно: aqicn.org/data-platform/token).</p></section>
+  <section class="card"><h2>Источники и расхождения</h2>
+    <ul class="sources"><li><div class="srow"><span><span class="okv">●</span> <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo (модель CAMS)</a></span><span class="num">5 </span></div><small>Модельная оценка, а не замер. Зимой в Астане обычно занижает смог.</small></li><li><div class="srow"><span><span class="bad">●</span> <a href="https://aqicn.org/city/astana/">WAQI / aqicn.org (станции)</a></span><span class="num">— </span></div><small>нет токена WAQI_TOKEN (бесплатно: aqicn.org/data-platform/token)</small></li><li><div class="srow"><span><span class="bad">●</span> Sensor.Community (народные датчики)</span><span class="num">— </span></div><small>URLError: &lt;urlopen error [Errno 54] Connection reset by peer&gt;</small></li><li><div class="srow"><span><span class="bad">●</span> <a href="https://airkaz.org/astana.php">AirKaz.org (датчики по районам)</a></span><span class="num">— </span></div><small>в Астане 8 датчиков AirKaz, но ни один не присылает свежих данных</small></li><li><div class="srow"><span><span class="okv">●</span> <a href="https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu">Казгидромет: бюллетень НМУ</a></span><span class="num"><a href="https://www.kazhydromet.kz/uploads/files_calendar/13703/file/6b279d1ec6a7d20-12-2026-rus.rar">бюллетень 20.12</a> </span></div><small>Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).</small></li></ul>
+    <p class="small muted">Справа — PM2.5 в мкг/м³ и разница с главным значением.</p></section>
+  <section class="card"><h2>По дням</h2><ul class="days"><li><span class="dd">вс, 20 дек</span><span class="bar"><i style="width:21%;background:#1f9d55"></i></span><span class="dv">13</span><span class="dk">модель · ×0,9 ВОЗ</span></li><li><span class="dd">сб, 19 дек</span><span class="bar"><i style="width:31%;background:#f2c200"></i></span><span class="dv">20</span><span class="dk">модель · ×1,3 ВОЗ</span></li><li><span class="dd">пт, 18 дек</span><span class="bar"><i style="width:51%;background:#f2c200"></i></span><span class="dv">32</span><span class="dk">модель · ×2,1 ВОЗ</span></li><li><span class="dd">чт, 17 дек</span><span class="bar"><i style="width:77%;background:#f07b16"></i></span><span class="dv">49</span><span class="dk">модель · ×3,3 ВОЗ</span></li><li><span class="dd">ср, 16 дек</span><span class="bar"><i style="width:100%;background:#d62828"></i></span><span class="dv">63</span><span class="dk">модель · ×4,2 ВОЗ</span></li><li><span class="dd">вт, 15 дек</span><span class="bar"><i style="width:77%;background:#f07b16"></i></span><span class="dv">49</span><span class="dk">модель · ×3,3 ВОЗ</span></li><li><span class="dd">пн, 14 дек</span><span class="bar"><i style="width:20%;background:#1f9d55"></i></span><span class="dv">12</span><span class="dk">модель · ×0,8 ВОЗ</span></li></ul><p class="small muted">Среднее за сутки. Дни без замеров (пока не накопилась история запусков) посчитаны по модели Open-Meteo.</p></section>
+  <footer>Данные: Open-Meteo (CAMS), WAQI/aqicn.org, Sensor.Community, AirKaz.org, Казгидромет. Не является официальным предупреждением. История: <a href="data/history.csv">history.csv</a>, <a href="data/latest.json">latest.json</a>.</footer>
+</main>
+</body>
+</html>
