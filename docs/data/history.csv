@@ -1,3 +1,4 @@
 time,pm25,level,basis,waqi,airkaz,sensor_community,open_meteo,pm10,no2,temp,wind
 2026-12-21 01:24,5.4,green,модель Open-Meteo/CAMS (замеров станций нет),,,,5.4,5.7,4.0,-13.4,4.04
 2026-12-21 01:36,5.4,green,модель Open-Meteo/CAMS (замеров станций нет),,,2.0,5.4,5.7,4.0,-13.4,4.0
+2026-12-21 01:50,5.4,green,модель Open-Meteo/CAMS (замеров станций нет),,,1.5,5.4,5.7,4.0,,
