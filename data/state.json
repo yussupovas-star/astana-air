@@ -1,4 +1,9 @@
 {
-  "last_morning_date": "2026-12-21",
-  "last_sent_pm25": 5.4
+  "cities": {
+    "astana": {
+      "last_morning_date": "2026-12-21",
+      "last_sent_pm25": 5.4
+    },
+    "oskemen": {}
+  }
 }
