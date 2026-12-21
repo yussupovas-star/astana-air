@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22 02:52",
- "pm25": 17.0,
+ "generated": "2026-12-22 03:03",
+ "pm25": 19.2,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#1b1b1b",
   "index": 1
  },
- "aqi": 66,
+ "aqi": 70,
  "aqi_name": "умеренный",
- "times_who": 1.1,
+ "times_who": 1.3,
  "times_pdk": 0.5,
- "mean24": 15.2,
- "day_mean": 16.8,
- "day_mean_basis": "по модели",
- "model_mean24": 15.1,
+ "mean24": 15.8,
+ "day_mean": 17.6,
+ "day_mean_basis": "по замерам за день",
+ "model_mean24": 16.1,
  "pollutants": {
-  "pm25": 17.0,
-  "pm10": 18.9,
-  "no2": 5.3,
-  "so2": 15.1,
-  "co": 787.0,
-  "o3": 71.0
+  "pm25": 19.2,
+  "pm10": 21.7,
+  "no2": 4.1,
+  "so2": 11.9,
+  "co": 675.0,
+  "o3": 78.0
  },
  "advice": [
   "Выше нормы ВОЗ, но в пределах ПДК РК.",
@@ -40,8 +40,8 @@
  "forecast": [
   {
    "date": "2026-12-22",
-   "mean": 12.8,
-   "max": 20.3,
+   "mean": 13.3,
+   "max": 20.8,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -53,8 +53,8 @@
   },
   {
    "date": "2026-12-23",
-   "mean": 13.0,
-   "max": 17.3,
+   "mean": 13.3,
+   "max": 17.8,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -66,8 +66,8 @@
   },
   {
    "date": "2026-12-24",
-   "mean": 7.6,
-   "max": 9.5,
+   "mean": 8.6,
+   "max": 11.2,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -75,12 +75,12 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.5
+   "times_who": 0.6
   },
   {
    "date": "2026-12-25",
-   "mean": 10.3,
-   "max": 17.1,
+   "mean": 11.4,
+   "max": 19.2,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -88,12 +88,12 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.7
+   "times_who": 0.8
   },
   {
    "date": "2026-12-26",
-   "mean": 11.2,
-   "max": 13.7,
+   "mean": 12.7,
+   "max": 20.9,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -101,14 +101,14 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.7
+   "times_who": 0.8
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 17.0,
+   "pm25": 19.2,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -124,19 +124,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-22T02:00",
-   "pm25": 17.0,
+   "updated": "2026-12-22T03:00",
+   "pm25": 19.2,
    "pollutants": {
-    "pm25": 17.0,
-    "pm10": 18.9,
-    "no2": 5.3,
-    "so2": 15.1,
-    "co": 787.0,
-    "o3": 71.0
+    "pm25": 19.2,
+    "pm10": 21.7,
+    "no2": 4.1,
+    "so2": 11.9,
+    "co": 675.0,
+    "o3": 78.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 61,
+   "us_aqi": 63,
    "weather_error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
