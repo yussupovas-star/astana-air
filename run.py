@@ -29,6 +29,9 @@ SLOTS = {
 }
 
 
+SHOT_HEIGHT = 240   # картинка в Telegram: только плитки городов сверху общей страницы
+
+
 def in_window(slot, now):
     after, before = SLOTS[slot]
     return after <= (now.hour, now.minute) and now.hour < before
@@ -104,6 +107,23 @@ def city_state(state, city):
     return cities[city["slug"]]
 
 
+def slot_dates(state):
+    """Когда какая сводка уже уходила. Раньше отметки хранились по городам — берём у главного."""
+    if "slots" not in state:
+        old = state.get("cities", {}).get(config.CITIES[0]["slug"], {})
+        state["slots"] = {k: old.pop("last_%s_date" % k) for k in SLOTS if "last_%s_date" % k in old}
+    return state["slots"]
+
+
+def current_slot(state, now):
+    """Сводка, которую пора отправить: её окно сейчас и сегодня её ещё не было."""
+    today = now.strftime("%Y-%m-%d")
+    for slot in SLOTS:
+        if in_window(slot, now) and slot_dates(state).get(slot) != today:
+            return slot
+    return None
+
+
 def process_city(city, args, now, state, base_url):
     print("\n==== %s" % city["name"])
     src_list = sources.run_all(city)
@@ -151,29 +171,9 @@ def process_city(city, args, now, state, base_url):
                 open(os.path.join(DOCS, hist_file), "w", encoding="utf-8") as fo:
             fo.write(fi.read())
 
-    # ---- уведомления
+    # ---- резкий рост — отдельным коротким сообщением по городу (сводки — общие, в main)
     cs = city_state(state, city)
-    today = now.strftime("%Y-%m-%d")
-    mode = {"daily": "morning"}.get(args.mode, args.mode)
-    if mode == "auto":
-        mode = "check"
-        for slot in SLOTS:
-            if in_window(slot, now) and cs.get("last_%s_date" % slot) != today:
-                mode = slot
-
-    if mode in SLOTS:
-        text = telegram.daily_message(r, url, mode, city)
-        print("\n" + text + "\n")
-        shot_path = os.path.join(ROOT, "data", "_dashboard-%s.png" % city["slug"])
-        shot = snapshot.capture(page_path, shot_path) if (args.shot or not args.no_send) else None
-        if shot:
-            print("Картинка: %s" % shot)
-        if not args.no_send and telegram.send_report(text, shot, "Дашборд — воздух " + city["in"]) \
-                and in_window(mode, now):
-            # ручной запуск вне окна (проверка ночью) не засчитывается за сводку дня
-            cs["last_%s_date" % mode] = today
-            cs["last_sent_pm25"] = r["pm25"]
-    else:
+    if args.mode == "check" or (args.mode == "auto" and not current_slot(state, now)):
         reason = analysis.spike_alert(r["pm25"], cs, now)
         if reason:
             text = telegram.alert_message(r, reason, url, city)
@@ -208,6 +208,33 @@ def main():
         with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as f:
             f.write(dashboard.render_combined(parts))
         print("\nДашборд (все города на одной странице): docs/index.html")
+
+    # ---- подписчики: кто нажал Start в боте или добавил его в группу
+    new_subs = []
+    if not args.no_send:
+        new_subs = telegram.sync_subscribers(state)
+    telegram.set_subscribers(state.get("subscribers", []))
+
+    # ---- общая сводка по всем городам: одно сообщение, картинка — плитки городов
+    mode = {"daily": "morning"}.get(args.mode, args.mode)
+    if mode == "auto":
+        mode = current_slot(state, now) or "check"
+    if parts and mode in SLOTS:
+        text = telegram.summary_message(parts, base_url, mode)
+        print("\n" + text + "\n")
+        shot = None
+        if args.shot or not args.no_send:
+            shot = snapshot.capture(os.path.join(DOCS, "index.html"),
+                                    os.path.join(ROOT, "data", "_dashboard.png"), height=SHOT_HEIGHT)
+            print("Картинка: %s" % shot)
+        if not args.no_send and telegram.send_report(text, shot, "Воздух: Астана и Усть-Каменогорск") \
+                and in_window(mode, now):
+            # ручной запуск вне окна (проверка ночью) не засчитывается за сводку дня
+            slot_dates(state)[mode] = now.strftime("%Y-%m-%d")
+    elif parts and new_subs and not args.no_send:
+        # новому подписчику — сразу текущая картина, не дожидаясь ближайшей сводки
+        slot = "evening" if now.hour >= 18 else ("day" if now.hour >= 12 else "morning")
+        telegram.send(telegram.summary_message(parts, base_url, slot), new_subs)
     if not args.no_send:
         storage.save_state(state)
     return 0

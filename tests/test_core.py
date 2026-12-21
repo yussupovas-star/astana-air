@@ -183,5 +183,59 @@ class CitiesTest(unittest.TestCase):
         self.assertIn("День в Усть-Каменогорске", t)
 
 
+class SummaryTest(unittest.TestCase):
+    def r(self, pm, smog="low"):
+        return {"level": analysis.level_for(pm), "now": datetime(2026, 12, 21, 13, 0), "pm25": pm,
+                "times_who": pm / 15, "times_pdk": pm / 35, "day_mean": pm,
+                "smog": {"level": smog, "text": "Возможен смог"},
+                "forecast": [{"date": "2026-12-21", "mean": pm, "level": analysis.level_for(pm)},
+                             {"date": "2026-12-22", "mean": 60, "level": analysis.level_for(60)}]}
+
+    def test_both_cities_one_message(self):
+        from air import telegram
+        parts = [(config.CITIES[0], self.r(10), ""), (config.CITIES[1], self.r(40, "high"), "")]
+        t = telegram.summary_message(parts, "https://x.github.io/astana-air/", "day")
+        self.assertIn("Астана: 10 мкг/м³", t)
+        self.assertIn("Усть-Каменогорск: 40 мкг/м³", t)
+        self.assertIn("⚠️ Усть-Каменогорск", t)
+        self.assertEqual(t.count("<a href"), 1)
+        self.assertIn("Дашборд — оба города", t)
+        self.assertLess(telegram._visible_len(t), telegram.CAPTION_LIMIT)
+        ev = telegram.summary_message(parts, "", "evening")
+        self.assertIn("завтра 🔴 60", ev)
+        self.assertIn("окна лучше закрыть", ev)
+
+    def test_slot_dates_move_from_city(self):
+        import run
+        st = {"cities": {"astana": {"last_morning_date": "2026-12-21", "last_day_date": "2026-12-21"}}}
+        self.assertEqual(run.slot_dates(st), {"morning": "2026-12-21", "day": "2026-12-21"})
+        self.assertIsNone(run.current_slot(st, datetime(2026, 12, 21, 13, 5)))
+        self.assertEqual(run.current_slot(st, datetime(2026, 12, 21, 19, 0)), "evening")
+
+
+class SubscribeTest(unittest.TestCase):
+    def test_start_stop_group(self):
+        from air import telegram
+        upd = {"ok": True, "result": [
+            {"update_id": 5, "message": {"chat": {"id": 111}, "text": "/start"}},
+            {"update_id": 6, "my_chat_member": {"chat": {"id": -222}, "new_chat_member": {"status": "member"}}},
+            {"update_id": 7, "message": {"chat": {"id": 333}, "text": "/start"}},
+            {"update_id": 8, "message": {"chat": {"id": 333}, "text": "/stop"}},
+            {"update_id": 9, "message": {"chat": {"id": 111}, "text": "привет"}},
+        ]}
+        sent = []
+        st = {"subscribers": []}
+        with mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "999"}), \
+                mock.patch.object(telegram, "_api", lambda m, p, timeout=None: upd if m == "getUpdates" else {"ok": True}), \
+                mock.patch.object(telegram, "send", lambda text, chats=None: sent.append(chats) or True):
+            new = telegram.sync_subscribers(st)
+            telegram.set_subscribers(st["subscribers"])
+            self.assertEqual(telegram.recipients(), ["999", "111", "-222"])
+        self.assertEqual(st["subscribers"], ["111", "-222"])
+        self.assertEqual(new, ["111", "-222"])
+        self.assertEqual(st["tg_offset"], 10)
+        telegram.set_subscribers([])
+
+
 if __name__ == "__main__":
     unittest.main()
