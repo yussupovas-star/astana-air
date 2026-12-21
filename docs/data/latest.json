@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21 11:22",
- "pm25": 12.6,
+ "generated": "2026-12-21 13:37",
+ "pm25": 9.8,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 58,
+ "aqi": 52,
  "aqi_name": "умеренный",
- "times_who": 0.8,
- "times_pdk": 0.4,
- "mean24": 6.8,
- "day_mean": 6.8,
+ "times_who": 0.7,
+ "times_pdk": 0.3,
+ "mean24": 7.3,
+ "day_mean": 7.3,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 10.5,
+ "model_mean24": 10.1,
  "pollutants": {
-  "pm25": 12.6,
-  "pm10": 12.9,
-  "no2": 9.0,
-  "so2": 20.3,
-  "co": 369.0,
-  "o3": 44.0
+  "pm25": 9.8,
+  "pm10": 10.1,
+  "no2": 7.8,
+  "so2": 19.7,
+  "co": 302.0,
+  "o3": 43.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -34,10 +34,10 @@
  "smog": {
   "level": "low",
   "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
-  "calm_hours": 6,
+  "calm_hours": 5,
   "stagnant_hours": 4,
   "tmin": -26,
-  "wind_min": 1.4
+  "wind_min": 1.2
  },
  "forecast": [
   {
@@ -110,9 +110,17 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 12.6,
+   "pm25": 9.8,
    "diff": 0.0,
    "ratio": 1.0,
+   "flag": false
+  },
+  {
+   "id": "sensor_community",
+   "name": "Sensor.Community (народные датчики)",
+   "pm25": 2.0,
+   "diff": -7.8,
+   "ratio": 0.2,
    "flag": false
   }
  ],
@@ -125,19 +133,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-21T11:00",
-   "pm25": 12.6,
+   "updated": "2026-12-21T13:00",
+   "pm25": 9.8,
    "pollutants": {
-    "pm25": 12.6,
-    "pm10": 12.9,
-    "no2": 9.0,
-    "so2": 20.3,
-    "co": 369.0,
-    "o3": 44.0
+    "pm25": 9.8,
+    "pm10": 10.1,
+    "no2": 7.8,
+    "so2": 19.7,
+    "co": 302.0,
+    "o3": 43.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой в Астане обычно занижает смог.",
-   "us_aqi": 53
+   "us_aqi": 52
   },
   {
    "id": "waqi",
@@ -157,13 +165,26 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": false,
-   "error": "нет активных уличных датчиков",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
-   "stations": [],
-   "note": null
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-21 13:36",
+   "pm25": 2.0,
+   "pollutants": {
+    "pm25": 2.0
+   },
+   "stations": [
+    {
+     "name": "Датчик #98310",
+     "lat": 51.11497414122,
+     "lon": 71.43156572746,
+     "pm25": 2.0,
+     "pm10": 7.3,
+     "updated": "2026-12-21 13:36",
+     "fresh": true,
+     "indoor": false
+    }
+   ],
+   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
   },
   {
    "id": "airkaz",
