@@ -1,0 +1,60 @@
+name: Воздух в Астане
+
+on:
+  schedule:
+    # Время в cron — UTC. Астана = UTC+5.
+    # GitHub иногда пропускает плановые запуски, поэтому у каждой сводки есть запасные.
+    # Повтора не будет: сводка уходит один раз за день (data/state.json).
+    - cron: "20 2 * * *"     # 07:20 по Астане: утренняя сводка (Actions обычно опаздывает на 5–15 мин → ~7:30)
+    - cron: "40 2 * * *"     # 07:40 — запасной
+    - cron: "10 3 * * *"     # 08:10 — запасной
+    - cron: "20 14 * * *"    # 19:20 по Астане: вечерняя сводка (~19:30)
+    - cron: "40 14 * * *"    # 19:40 — запасной
+    - cron: "10 15 * * *"    # 20:10 — запасной
+    - cron: "50 */2 * * *"   # каждые 2 часа: обновить дашборд и проверить резкий рост
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto — по расписанию; daily — утренняя сводка сейчас; evening — вечерняя сводка сейчас; check — только проверка роста"
+        type: choice
+        options: [auto, daily, evening, check]
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: astana-air
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Тесты
+        run: python -m unittest discover tests
+
+      - name: Сбор данных, дашборд, уведомления
+        env:
+          WAQI_TOKEN: ${{ secrets.WAQI_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+        run: python run.py --mode "${{ github.event.inputs.mode || 'auto' }}"
+
+      - name: Сохранить историю и дашборд
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then echo "Нет изменений"; exit 0; fi
+          git commit -m "Данные о воздухе: $(TZ=Asia/Almaty date '+%Y-%m-%d %H:%M')"
+          git pull --rebase --autostash
+          git push
