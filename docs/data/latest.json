@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21 04:52",
- "pm25": 5.1,
+ "generated": "2026-12-21 11:22",
+ "pm25": 12.6,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,32 +12,32 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 28,
- "aqi_name": "хороший",
- "times_who": 0.3,
- "times_pdk": 0.1,
- "mean24": 5.3,
- "day_mean": 5.3,
+ "aqi": 58,
+ "aqi_name": "умеренный",
+ "times_who": 0.8,
+ "times_pdk": 0.4,
+ "mean24": 6.8,
+ "day_mean": 6.8,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 12.3,
+ "model_mean24": 10.5,
  "pollutants": {
-  "pm25": 5.1,
-  "pm10": 5.4,
-  "no2": 3.6,
-  "so2": 4.5,
-  "co": 173.0,
-  "o3": 63.0
+  "pm25": 12.6,
+  "pm10": 12.9,
+  "no2": 9.0,
+  "so2": 20.3,
+  "co": 369.0,
+  "o3": 44.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
-  "level": "high",
-  "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
-  "calm_hours": 9,
-  "stagnant_hours": 6,
-  "tmin": -22,
-  "wind_min": 0.7
+  "level": "low",
+  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
+  "calm_hours": 6,
+  "stagnant_hours": 4,
+  "tmin": -26,
+  "wind_min": 1.4
  },
  "forecast": [
   {
@@ -110,17 +110,9 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 5.1,
+   "pm25": 12.6,
    "diff": 0.0,
    "ratio": 1.0,
-   "flag": false
-  },
-  {
-   "id": "sensor_community",
-   "name": "Sensor.Community (народные датчики)",
-   "pm25": 1.3,
-   "diff": -3.8,
-   "ratio": 0.25,
    "flag": false
   }
  ],
@@ -133,19 +125,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-21T04:00",
-   "pm25": 5.1,
+   "updated": "2026-12-21T11:00",
+   "pm25": 12.6,
    "pollutants": {
-    "pm25": 5.1,
-    "pm10": 5.4,
-    "no2": 3.6,
-    "so2": 4.5,
-    "co": 173.0,
-    "o3": 63.0
+    "pm25": 12.6,
+    "pm10": 12.9,
+    "no2": 9.0,
+    "so2": 20.3,
+    "co": 369.0,
+    "o3": 44.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой в Астане обычно занижает смог.",
-   "us_aqi": 57
+   "us_aqi": 53
   },
   {
    "id": "waqi",
@@ -165,26 +157,13 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": true,
-   "error": null,
-   "updated": "2026-12-21 04:48",
-   "pm25": 1.3,
-   "pollutants": {
-    "pm25": 1.3
-   },
-   "stations": [
-    {
-     "name": "Датчик #98310",
-     "lat": 51.11497414122,
-     "lon": 71.43156572746,
-     "pm25": 1.3,
-     "pm10": 4.2,
-     "updated": "2026-12-21 04:48",
-     "fresh": true,
-     "indoor": false
-    }
-   ],
-   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
+   "ok": false,
+   "error": "нет активных уличных датчиков",
+   "updated": null,
+   "pm25": null,
+   "pollutants": {},
+   "stations": [],
+   "note": null
   },
   {
    "id": "airkaz",
