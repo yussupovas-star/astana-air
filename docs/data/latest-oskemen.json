@@ -1,43 +1,45 @@
 {
- "generated": "2026-12-21 16:29",
- "pm25": 13.6,
+ "generated": "2026-12-21 21:31",
+ "pm25": 15.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
  ],
  "level": {
-  "key": "green",
-  "name": "Чисто",
-  "bg": "#1f9d55",
-  "fg": "#ffffff",
-  "index": 0
+  "key": "yellow",
+  "name": "Умеренно",
+  "bg": "#f2c200",
+  "fg": "#1b1b1b",
+  "index": 1
  },
- "aqi": 59,
+ "aqi": 63,
  "aqi_name": "умеренный",
- "times_who": 0.9,
+ "times_who": 1.0,
  "times_pdk": 0.4,
  "mean24": null,
- "day_mean": 14.5,
- "day_mean_basis": "по модели",
- "model_mean24": 14.3,
+ "day_mean": 14.1,
+ "day_mean_basis": "по замерам за день",
+ "model_mean24": 14.6,
  "pollutants": {
-  "pm25": 13.6,
-  "pm10": 16.0,
-  "no2": 3.0,
-  "so2": 4.6,
-  "co": 386.0,
-  "o3": 87.0
+  "pm25": 15.3,
+  "pm10": 17.2,
+  "no2": 5.0,
+  "so2": 10.5,
+  "co": 325.0,
+  "o3": 77.0
  },
  "advice": [
-  "Можно проветривать и гулять без ограничений."
+  "Выше нормы ВОЗ, но в пределах ПДК РК.",
+  "Астматикам и детям — без долгих нагрузок на улице.",
+  "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
   "level": "moderate",
   "text": "Возможен смог: слабый ветер и застой воздуха в ближайшие сутки.",
   "calm_hours": 12,
-  "stagnant_hours": 10,
-  "tmin": -13,
-  "wind_min": 0.2
+  "stagnant_hours": 9,
+  "tmin": -14,
+  "wind_min": 0.1
  },
  "forecast": [
   {
@@ -110,7 +112,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 13.6,
+   "pm25": 15.3,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -126,15 +128,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-21T16:00",
-   "pm25": 13.6,
+   "updated": "2026-12-21T21:00",
+   "pm25": 15.3,
    "pollutants": {
-    "pm25": 13.6,
-    "pm10": 16.0,
-    "no2": 3.0,
-    "so2": 4.6,
-    "co": 386.0,
-    "o3": 87.0
+    "pm25": 15.3,
+    "pm10": 17.2,
+    "no2": 5.0,
+    "so2": 10.5,
+    "co": 325.0,
+    "o3": 77.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -170,9 +172,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/oskemen.php",
+   "url": "",
    "ok": false,
-   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},

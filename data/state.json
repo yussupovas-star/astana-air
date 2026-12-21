@@ -1,13 +1,22 @@
 {
   "cities": {
     "astana": {
-      "last_morning_date": "2026-12-21",
-      "last_sent_pm25": 9.9,
-      "last_day_date": "2026-12-21"
+      "last_sent_pm25": 9.9
     },
     "oskemen": {
       "last_day_date": "2026-12-21",
       "last_sent_pm25": 13.6
     }
+  },
+  "subscribers": [
+    "182632270",
+    "1135985487",
+    "849255395"
+  ],
+  "tg_offset": 3139130,
+  "slots": {
+    "morning": "2026-12-21",
+    "day": "2026-12-21",
+    "evening": "2026-12-21"
   }
 }
