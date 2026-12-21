@@ -4,3 +4,4 @@ __pycache__/
 docs/_preview.html
 .DS_Store
 data/_dashboard*.png
+data/_page-*.html

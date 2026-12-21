@@ -77,26 +77,18 @@ def build_report(src_list, history, now):
     }
 
 
-def city_nav(current):
-    """Переключатель городов в шапке дашборда. Главный город в корне сайта, остальные в docs/<slug>/."""
-    import html
-    root = "./" if current is config.CITIES[0] else "../"
-    links = []
-    for c in config.CITIES:
-        href = root if c is config.CITIES[0] else root + c["slug"] + "/"
-        links.append('<a href="%s"%s>%s</a>' % (href, ' class="on"' if c is current else "",
-                                                html.escape(c["name"])))
-    return '<nav class="nav">%s</nav>' % "".join(links)
-
-
-def city_dir(city):
-    return DOCS if city is config.CITIES[0] else os.path.join(DOCS, city["slug"])
+def city_files(city):
+    """Файлы данных города на сайте: у главного — прежние имена, у остальных — с суффиксом."""
+    if city is config.CITIES[0]:
+        return "data/history.csv", "data/latest.json"
+    return "data/history-%s.csv" % city["slug"], "data/latest-%s.json" % city["slug"]
 
 
 def city_url(base, city):
+    """Все города на одной странице; ссылка на не-главный город открывает его вкладку (#slug)."""
     if not base or city is config.CITIES[0]:
         return base
-    return base.rstrip("/") + "/" + city["slug"] + "/"
+    return base.split("#")[0] + "#" + city["slug"]
 
 
 def city_state(state, city):
@@ -141,21 +133,23 @@ def process_city(city, args, now, state, base_url):
         history = storage.load_history(city)
 
     url = city_url(base_url, city)
-    out = city_dir(city)
-    os.makedirs(os.path.join(out, "data"), exist_ok=True)
-    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(dashboard.render(r, history, url, city, city_nav(city)))
+    hist_file, latest_file = city_files(city)
+    os.makedirs(os.path.join(DOCS, "data"), exist_ok=True)
+    page = dashboard.render(r, history, url, city, files=(hist_file, latest_file))
+    # отдельная страница города — только для картинки в Telegram, на сайт не выкладывается
+    page_path = os.path.join(ROOT, "data", "_page-%s.html" % city["slug"])
+    with open(page_path, "w", encoding="utf-8") as f:
+        f.write(page)
     latest = {k: v for k, v in r.items() if k not in ("now", "sources")}
     latest["city"] = city["name"]
     latest["sources"] = [{k: v for k, v in s.items() if k not in ("hourly", "weather")} for s in src_list]
-    with open(os.path.join(out, "data", "latest.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DOCS, latest_file), "w", encoding="utf-8") as f:
         json.dump(latest, f, ensure_ascii=False, indent=1, default=str)
     hp = storage.history_path(city)
     if os.path.exists(hp):
         with open(hp, encoding="utf-8") as fi, \
-                open(os.path.join(out, "data", "history.csv"), "w", encoding="utf-8") as fo:
+                open(os.path.join(DOCS, hist_file), "w", encoding="utf-8") as fo:
             fo.write(fi.read())
-    print("Дашборд: %s" % os.path.relpath(os.path.join(out, "index.html"), ROOT))
 
     # ---- уведомления
     cs = city_state(state, city)
@@ -171,7 +165,7 @@ def process_city(city, args, now, state, base_url):
         text = telegram.daily_message(r, url, mode, city)
         print("\n" + text + "\n")
         shot_path = os.path.join(ROOT, "data", "_dashboard-%s.png" % city["slug"])
-        shot = snapshot.capture(os.path.join(out, "index.html"), shot_path) if (args.shot or not args.no_send) else None
+        shot = snapshot.capture(page_path, shot_path) if (args.shot or not args.no_send) else None
         if shot:
             print("Картинка: %s" % shot)
         if not args.no_send and telegram.send_report(text, shot, "Дашборд — воздух " + city["in"]) \
@@ -188,6 +182,7 @@ def process_city(city, args, now, state, base_url):
                 cs.update(last_alert_time=now.isoformat(), last_sent_pm25=r["pm25"])
         else:
             print("Резкого роста нет — алерт не нужен.")
+    return city, r, page
 
 
 def main():
@@ -201,13 +196,18 @@ def main():
     now = sources.now_local().replace(second=0, microsecond=0)
     state = storage.load_state()
     base_url = dashboard_url()
+    parts = []
     for city in config.CITIES:
         if args.city and city["slug"] != args.city:
             continue
         try:
-            process_city(city, args, now, state, base_url)
+            parts.append(process_city(city, args, now, state, base_url))
         except Exception as e:  # сбой одного города не должен лишать сводки другой
             print("Ошибка (%s): %s: %s" % (city["name"], type(e).__name__, e))
+    if parts and not args.city:
+        with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as f:
+            f.write(dashboard.render_combined(parts))
+        print("\nДашборд (все города на одной странице): docs/index.html")
     if not args.no_send:
         storage.save_state(state)
     return 0

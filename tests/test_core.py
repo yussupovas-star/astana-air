@@ -164,15 +164,14 @@ class CitiesTest(unittest.TestCase):
         self.assertNotIn("last_morning_date", st)
         self.assertEqual(run.city_state(st, config.CITIES[1]), {})
 
-    def test_urls_and_nav(self):
+    def test_urls_one_page(self):
         import run
         from air import config
         ast, osk = config.CITIES[0], config.CITIES[1]
         self.assertEqual(run.city_url("https://x.github.io/astana-air/", osk),
-                         "https://x.github.io/astana-air/oskemen/")
+                         "https://x.github.io/astana-air/#oskemen")
         self.assertEqual(run.city_url("https://x.github.io/astana-air/", ast), "https://x.github.io/astana-air/")
-        self.assertIn('href="./oskemen/"', run.city_nav(ast))
-        self.assertIn('href="../" ', run.city_nav(osk).replace(">", " >"))
+        self.assertEqual(run.city_files(osk), ("data/history-oskemen.csv", "data/latest-oskemen.json"))
 
     def test_day_title_has_city(self):
         from air import telegram, config

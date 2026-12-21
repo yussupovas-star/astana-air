@@ -135,7 +135,7 @@ def daily_history(om, history, now, days=14):
 
 
 # ----------------------------------------------------------------- страница
-def render(r, history, url, city=None, nav=""):
+def render(r, history, url, city=None, nav="", files=("data/history.csv", "data/latest.json")):
     now = r["now"]
     lv = r["level"]
     by = {s["id"]: s for s in r["sources"]}
@@ -249,7 +249,7 @@ def render(r, history, url, city=None, nav=""):
         mean_line = "За 24 ч по модели в среднем %s мкг/м³" % f0(r["model_mean24"])
 
     return TEMPLATE.format(
-        city_in=e((city or config.CITIES[0])["in"]), nav=nav,
+        city_in=e((city or config.CITIES[0])["in"]), nav=nav, hist_href=files[0], latest_href=files[1],
         bg=lv["bg"], fg=lv["fg"], level=e(lv["name"]), pm25=f0(r["pm25"]),
         tw=f1(r["times_who"]), tp=f1(r["times_pdk"]), aqi=r["aqi"] if r["aqi"] is not None else "—",
         aqi_name=e(r["aqi_name"]), basis=e(r["basis"]), mean_line=e(mean_line),
@@ -367,8 +367,87 @@ footer {{ font-size:12.5px; color:var(--mut); padding:4px 6px; }}
     <ul class="sources">{src_rows}</ul>
     <p class="small muted">Справа — PM2.5 в мкг/м³ и разница с главным значением.</p></section>
   <section class="card"><h2>По дням</h2><ul class="days">{days}</ul>{days_note}</section>
-  <footer>Данные: Open-Meteo (CAMS), WAQI/aqicn.org, Sensor.Community, AirKaz.org, Казгидромет. Не является официальным предупреждением. История: <a href="data/history.csv">history.csv</a>, <a href="data/latest.json">latest.json</a>.</footer>
+  <footer>Данные: Open-Meteo (CAMS), WAQI/aqicn.org, Sensor.Community, AirKaz.org, Казгидромет. Не является официальным предупреждением. История: <a href="{hist_href}">history.csv</a>, <a href="{latest_href}">latest.json</a>.</footer>
 </main>
+</body>
+</html>
+"""
+
+
+def _between(text, a, b):
+    i = text.index(a) + len(a)
+    return text[i:text.index(b, i)]
+
+
+def render_combined(parts):
+    """Одна страница на все города: плитки-сводки сверху, ниже подробности выбранного города.
+    parts: список (city, r, html одиночной страницы города). Переключение без перехода по ссылке,
+    город запоминается в адресе (#oskemen), чтобы ссылка из Telegram открывала нужный."""
+    e = html.escape
+    css = _between(parts[0][2], "<style>", "</style>")
+    tiles, panes = [], []
+    for i, (city, r, page) in enumerate(parts):
+        lv = r["level"]
+        tiles.append(
+            '<a class="tile%s" href="#%s" data-city="%s" style="background:%s;color:%s">'
+            '<span class="tn">%s</span><span class="tv">%s</span><span class="tu">мкг/м³ PM2.5</span>'
+            '<span class="tl">%s</span><span class="tx">×%s ВОЗ · ×%s ПДК РК</span></a>'
+            % (" on" if i == 0 else "", city["slug"], city["slug"], lv["bg"], lv["fg"], e(city["name"]),
+               f0(r["pm25"]), e(lv["name"]), f1(r["times_who"]), f1(r["times_pdk"])))
+        panes.append('<div class="pane" id="%s"%s>%s</div>'
+                     % (city["slug"], "" if i == 0 else " hidden", _between(page, "<body>", "</body>")))
+    now = parts[0][1]["now"]
+    return COMBINED.format(
+        css=css, tiles="".join(tiles), panes="".join(panes),
+        updated="%d %s %s" % (now.day, MONTHS[now.month - 1], now.strftime("%H:%M")),
+        names=e(" и ".join(c["name"] for c, _, _ in parts)),
+        title=e(" · ".join("%s %s" % (c["name"], f0(r["pm25"])) for c, r, _ in parts)),
+    )
+
+
+COMBINED = """<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16181d">
+<title>Воздух: {title} мкг/м³</title>
+<style>{css}
+.top {{ background:#16181d; color:#fff; padding:18px 12px 14px; padding-top:max(18px, env(safe-area-inset-top)); }}
+.top h1 {{ font-size:18px; margin:0 0 2px; }} .top p {{ margin:0 0 12px; font-size:13px; opacity:.7; }}
+.tiles {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
+.tile {{ display:flex; flex-direction:column; border-radius:16px; padding:12px 14px; text-decoration:none; outline:3px solid transparent; outline-offset:2px; }}
+.tile.on {{ outline-color:#fff; }}
+.tn {{ font-size:14px; font-weight:700; }} .tv {{ font-size:44px; font-weight:800; line-height:1; margin-top:6px; letter-spacing:-1px; }}
+.tu {{ font-size:12px; opacity:.85; }} .tl {{ font-size:15px; font-weight:700; margin-top:6px; }} .tx {{ font-size:12px; opacity:.9; }}
+.pane[hidden] {{ display:none; }}
+@media (max-width:560px) {{ .tv {{ font-size:38px; }} .tn {{ font-size:13px; }} }}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <h1>Воздух: {names}</h1><p>Обновлено {updated} · нажмите на город, чтобы открыть подробности</p>
+  <div class="tiles">{tiles}</div>
+</div></div>
+{panes}
+<script>
+(function () {{
+  function show(slug) {{
+    var panes = document.querySelectorAll('.pane'), tiles = document.querySelectorAll('.tile'), found = false;
+    panes.forEach(function (p) {{ if (p.id === slug) found = true; }});
+    if (!found) slug = panes[0].id;
+    panes.forEach(function (p) {{ p.hidden = p.id !== slug; }});
+    tiles.forEach(function (t) {{ t.classList.toggle('on', t.dataset.city === slug); }});
+  }}
+  document.querySelectorAll('.tile').forEach(function (t) {{
+    t.addEventListener('click', function (ev) {{
+      ev.preventDefault(); history.replaceState(null, '', '#' + t.dataset.city); show(t.dataset.city);
+    }});
+  }});
+  window.addEventListener('hashchange', function () {{ show(location.hash.slice(1)); }});
+  show(location.hash.slice(1));
+}})();
+</script>
 </body>
 </html>
 """
