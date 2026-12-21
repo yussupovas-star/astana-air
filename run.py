@@ -25,6 +25,11 @@ SLOTS = {
 }
 
 
+def in_window(slot, now):
+    after, before = SLOTS[slot]
+    return after <= (now.hour, now.minute) and now.hour < before
+
+
 def dashboard_url():
     url = os.environ.get("DASHBOARD_URL", "").strip()
     if url:
@@ -121,9 +126,8 @@ def main():
     mode = {"daily": "morning"}.get(args.mode, args.mode)
     if mode == "auto":
         mode = "check"
-        for slot, (after, before) in SLOTS.items():
-            if after <= (now.hour, now.minute) and now.hour < before \
-                    and state.get("last_%s_date" % slot) != today:
+        for slot in SLOTS:
+            if in_window(slot, now) and state.get("last_%s_date" % slot) != today:
                 mode = slot
 
     if mode in SLOTS:
@@ -133,7 +137,8 @@ def main():
         if not args.no_send:
             shot = snapshot.capture(os.path.join(DOCS, "index.html"),
                                     os.path.join(ROOT, "data", "_dashboard.png"))
-        if not args.no_send and telegram.send_report(text, shot):
+        if not args.no_send and telegram.send_report(text, shot) and in_window(mode, now):
+            # ручной запуск вне окна (проверка ночью) не засчитывается за сводку дня
             state["last_%s_date" % mode] = today
             state["last_sent_pm25"] = r["pm25"]
     else:

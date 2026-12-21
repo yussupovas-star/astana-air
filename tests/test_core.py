@@ -137,5 +137,16 @@ class WaqiParseTest(unittest.TestCase):
         self.assertTrue(55 < s["pm25"] < 62, s["pm25"])
 
 
+class WindowTest(unittest.TestCase):
+    def test_night_manual_run_is_outside_morning(self):
+        import run
+        from datetime import datetime
+        self.assertFalse(run.in_window("morning", datetime(2026, 12, 21, 1, 51)))
+        self.assertTrue(run.in_window("morning", datetime(2026, 12, 21, 7, 20)))
+        self.assertTrue(run.in_window("morning", datetime(2026, 12, 21, 12, 59)))
+        self.assertFalse(run.in_window("morning", datetime(2026, 12, 21, 13, 0)))
+        self.assertTrue(run.in_window("evening", datetime(2026, 12, 21, 19, 30)))
+
+
 if __name__ == "__main__":
     unittest.main()
