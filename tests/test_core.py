@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timedelta
 from unittest import mock
 
-from air import analysis, sources
+from air import analysis, config, sources
 
 
 class AqiTest(unittest.TestCase):
@@ -50,10 +50,10 @@ class DeadlineTest(unittest.TestCase):
     def test_hung_source_does_not_block(self):
         import time
 
-        def slow():
+        def slow(city):
             time.sleep(30)
 
-        def fast():
+        def fast(city):
             return {"id": "fast", "ok": True}
         with mock.patch.object(sources, "ALL", [(slow, "Медленный", "x"), (fast, "Быстрый", "x")]):
             t0 = time.monotonic()
@@ -130,7 +130,7 @@ class WaqiParseTest(unittest.TestCase):
             return feeds[uid]
 
         with mock.patch.dict(os.environ, {"WAQI_TOKEN": "x"}), mock.patch.object(sources, "http_json", fake):
-            s = sources.waqi()
+            s = sources.waqi(config.CITIES[0])
         self.assertTrue(s["ok"])
         self.assertEqual(len(s["stations"]), 2)
         # AQI 160 → ~73 мкг/м³, AQI 120 → ~43 мкг/м³ (старая шкала EPA), медиана ~58
@@ -143,9 +143,45 @@ class WindowTest(unittest.TestCase):
         from datetime import datetime
         self.assertFalse(run.in_window("morning", datetime(2026, 12, 21, 1, 51)))
         self.assertTrue(run.in_window("morning", datetime(2026, 12, 21, 7, 20)))
-        self.assertTrue(run.in_window("morning", datetime(2026, 12, 21, 12, 59)))
-        self.assertFalse(run.in_window("morning", datetime(2026, 12, 21, 13, 0)))
+        self.assertTrue(run.in_window("morning", datetime(2026, 12, 21, 11, 59)))
+        self.assertFalse(run.in_window("morning", datetime(2026, 12, 21, 12, 0)))
+        self.assertFalse(run.in_window("day", datetime(2026, 12, 21, 12, 40)))
+        self.assertTrue(run.in_window("day", datetime(2026, 12, 21, 12, 55)))
+        self.assertTrue(run.in_window("day", datetime(2026, 12, 21, 17, 59)))
+        self.assertFalse(run.in_window("evening", datetime(2026, 12, 21, 18, 40)))
+        self.assertTrue(run.in_window("evening", datetime(2026, 12, 21, 18, 55)))
         self.assertTrue(run.in_window("evening", datetime(2026, 12, 21, 19, 30)))
+        self.assertFalse(run.in_window("evening", datetime(2026, 12, 21, 23, 0)))
+
+
+class CitiesTest(unittest.TestCase):
+    def test_old_state_moves_to_astana(self):
+        import run
+        from air import config
+        st = {"last_morning_date": "2026-12-21", "last_sent_pm25": 5.4}
+        cs = run.city_state(st, config.CITIES[0])
+        self.assertEqual(cs, {"last_morning_date": "2026-12-21", "last_sent_pm25": 5.4})
+        self.assertNotIn("last_morning_date", st)
+        self.assertEqual(run.city_state(st, config.CITIES[1]), {})
+
+    def test_urls_and_nav(self):
+        import run
+        from air import config
+        ast, osk = config.CITIES[0], config.CITIES[1]
+        self.assertEqual(run.city_url("https://x.github.io/astana-air/", osk),
+                         "https://x.github.io/astana-air/oskemen/")
+        self.assertEqual(run.city_url("https://x.github.io/astana-air/", ast), "https://x.github.io/astana-air/")
+        self.assertIn('href="./oskemen/"', run.city_nav(ast))
+        self.assertIn('href="../" ', run.city_nav(osk).replace(">", " >"))
+
+    def test_day_title_has_city(self):
+        from air import telegram, config
+        lv = analysis.level_for(20)
+        r = {"level": lv, "now": datetime(2026, 12, 21, 13, 0), "pm25": 20, "times_who": 1.3,
+             "times_pdk": 0.6, "aqi": 68, "aqi_name": "x", "mean24": None,
+             "smog": {"level": "low", "text": "ok"}, "advice": ["a"], "discrepancies": [], "forecast": []}
+        t = telegram.daily_message(r, "", "day", config.CITIES[1])
+        self.assertIn("День в Усть-Каменогорске", t)
 
 
 if __name__ == "__main__":

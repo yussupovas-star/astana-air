@@ -19,10 +19,15 @@ def _num(v):
         return None
 
 
-def load_history():
-    if not os.path.exists(HISTORY):
+def history_path(city=None):
+    return os.path.join(DATA, city["history"]) if city else HISTORY
+
+
+def load_history(city=None):
+    path = history_path(city)
+    if not os.path.exists(path):
         return []
-    with open(HISTORY, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         for k in FIELDS[4:] + ["pm25"]:
@@ -30,10 +35,11 @@ def load_history():
     return rows
 
 
-def append_history(row):
+def append_history(row, city=None):
+    path = history_path(city)
     os.makedirs(DATA, exist_ok=True)
-    new = not os.path.exists(HISTORY)
-    with open(HISTORY, "a", encoding="utf-8", newline="") as f:
+    new = not os.path.exists(path)
+    with open(path, "a", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         if new:
             w.writeheader()

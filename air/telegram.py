@@ -18,11 +18,12 @@ def fmt(v, nd=0):
     return (("%." + str(nd) + "f") % v).replace(".", ",")
 
 
-def daily_message(r, dashboard_url, slot="morning"):
+def daily_message(r, dashboard_url, slot="morning", city=None):
     e = html.escape
     lvl = r["level"]
     now = r["now"]
-    title = "Воздух в Астане" if slot == "morning" else "🌙 Вечер в Астане"
+    where = (city or config.CITIES[0])["in"]
+    title = {"morning": "Утро %s", "day": "☀️ День %s", "evening": "🌙 Вечер %s"}[slot] % where
     lines = [
         "%s <b>%s</b> — %d %s, %s" % (EMOJI[lvl["key"]], title, now.day, MONTHS[now.month - 1],
                                       now.strftime("%H:%M")),
@@ -79,10 +80,10 @@ def daily_message(r, dashboard_url, slot="morning"):
     return "\n".join(lines)
 
 
-def alert_message(r, reason, dashboard_url):
+def alert_message(r, reason, dashboard_url, city=None):
     lvl = r["level"]
     lines = [
-        "%s‼️ <b>Резко ухудшился воздух в Астане</b>" % EMOJI[lvl["key"]],
+        "%s‼️ <b>Резко ухудшился воздух %s</b>" % (EMOJI[lvl["key"]], (city or config.CITIES[0])["in"]),
         "",
         "PM2.5: <b>%s мкг/м³</b> (%s), ×%s нормы ВОЗ" % (fmt(r["pm25"]), html.escape(reason), fmt(r["times_who"], 1)),
         "",
@@ -127,7 +128,7 @@ def _visible_len(text):
     return len(html.unescape(re.sub(r"<[^>]+>", "", text)))
 
 
-def send_photo(path, caption):
+def send_photo(path, caption, short_caption="Дашборд — качество воздуха"):
     """Фото со сводкой в подписи. Если текст длиннее лимита подписи —
     фото с короткой подписью, затем текст отдельным сообщением."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -137,7 +138,7 @@ def send_photo(path, caption):
         return False
     long_text = _visible_len(caption) > CAPTION_LIMIT
     fields = {"chat_id": chat, "parse_mode": "HTML",
-              "caption": "Дашборд — воздух в Астане" if long_text else caption}
+              "caption": short_caption if long_text else caption}
     boundary = "----astanaair%s" % os.urandom(8).hex()
     body = b""
     for k, v in fields.items():
@@ -162,8 +163,8 @@ def send_photo(path, caption):
     return bool(ok)
 
 
-def send_report(text, photo_path=None):
+def send_report(text, photo_path=None, short_caption="Дашборд — качество воздуха"):
     """Сводка: со скриншотом, если он есть; при любой проблеме с фото — просто текст."""
-    if photo_path and send_photo(photo_path, text):
+    if photo_path and send_photo(photo_path, text, short_caption):
         return True
     return send(text)

@@ -7,6 +7,16 @@ UTC_OFFSET_H = 5
 # Рамка поиска станций вокруг города (юг, запад, север, восток)
 BBOX = (50.95, 71.15, 51.30, 71.75)
 
+# Города мониторинга. Первый — главный: его дашборд в корне сайта (docs/index.html),
+# остальные — в docs/<slug>/. history: файл истории в data/.
+CITIES = [
+    {"slug": "astana", "name": "Астана", "in": "в Астане", "lat": LAT, "lon": LON, "bbox": BBOX,
+     "airkaz": "astana", "waqi": "astana", "history": "history.csv"},
+    {"slug": "oskemen", "name": "Усть-Каменогорск", "in": "в Усть-Каменогорске", "lat": 49.95, "lon": 82.61,
+     "bbox": (49.85, 82.42, 50.06, 82.80), "airkaz": "oskemen", "waqi": "kazakhstan/ust-kamenogorsk",
+     "history": "history-oskemen.csv"},
+]
+
 # Нормы PM2.5, мкг/м³
 WHO_PM25_24H = 15.0          # ВОЗ, 2021, среднесуточная
 KZ_PDK_PM25_SS = 35.0        # ПДК РК среднесуточная, приказ ҚР ДСМ-70 от 02.08.2022 (0,035 мг/м³)

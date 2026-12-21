@@ -48,12 +48,12 @@ def _empty(sid, name, kind, url):
 
 
 # ---------------------------------------------------------------- Open-Meteo
-def open_meteo():
+def open_meteo(city):
     """Модель CAMS (Copernicus): текущие значения, 7 дней истории, 5 дней прогноза + погода."""
     src = _empty("open_meteo", "Open-Meteo (модель CAMS)", "model",
                  "https://open-meteo.com/en/docs/air-quality-api")
     q = urllib.parse.urlencode({
-        "latitude": config.LAT, "longitude": config.LON, "timezone": config.TZ,
+        "latitude": city["lat"], "longitude": city["lon"], "timezone": config.TZ,
         "current": "pm2_5,pm10,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide,ozone,us_aqi",
         "hourly": "pm2_5,pm10,nitrogen_dioxide,us_aqi",
         "past_days": 7, "forecast_days": 5,
@@ -71,11 +71,11 @@ def open_meteo():
         {"time": t, "pm25": h["pm2_5"][i], "pm10": h["pm10"][i], "no2": h["nitrogen_dioxide"][i]}
         for i, t in enumerate(h["time"]) if h["pm2_5"][i] is not None
     ]
-    src["note"] = "Модельная оценка, а не замер. Зимой в Астане обычно занижает смог."
+    src["note"] = "Модельная оценка, а не замер. Зимой обычно занижает городской смог."
 
     # Погода для оценки риска инверсии
     wq = urllib.parse.urlencode({
-        "latitude": config.LAT, "longitude": config.LON, "timezone": config.TZ,
+        "latitude": city["lat"], "longitude": city["lon"], "timezone": config.TZ,
         "current": "temperature_2m,wind_speed_10m,relative_humidity_2m",
         "hourly": "temperature_2m,wind_speed_10m,boundary_layer_height",
         "wind_speed_unit": "ms", "forecast_days": 3,
@@ -98,14 +98,14 @@ def open_meteo():
 
 
 # ---------------------------------------------------------------------- WAQI
-def waqi():
+def waqi(city):
     """Наземные станции из сети WAQI/aqicn.org (нужен бесплатный токен WAQI_TOKEN)."""
-    src = _empty("waqi", "WAQI / aqicn.org (станции)", "stations", "https://aqicn.org/city/astana/")
+    src = _empty("waqi", "WAQI / aqicn.org (станции)", "stations", "https://aqicn.org/city/%s/" % city["waqi"])
     token = os.environ.get("WAQI_TOKEN", "").strip()
     if not token:
         src["error"] = "нет токена WAQI_TOKEN (бесплатно: aqicn.org/data-platform/token)"
         return src
-    s, w, n, e = config.BBOX
+    s, w, n, e = city["bbox"]
     b = http_json("https://api.waqi.info/v2/map/bounds?" + urllib.parse.urlencode(
         {"latlng": "%s,%s,%s,%s" % (s, w, n, e), "networks": "all", "token": token}))
     if b.get("status") != "ok":
@@ -139,7 +139,7 @@ def waqi():
     src["stations"] = stations
     fresh = [x["pm25"] for x in stations if x["fresh"] and x["pm25"] is not None]
     if not fresh:
-        src["error"] = "нет свежих данных станций WAQI в районе Астаны"
+        src["error"] = "нет свежих данных станций WAQI рядом (%s)" % city["name"]
         return src
     src.update(ok=True, pm25=round(statistics.median(fresh), 1),
                updated=max(x["updated"] for x in stations if x["fresh"]))
@@ -150,12 +150,12 @@ def waqi():
 
 
 # --------------------------------------------------------- Sensor.Community
-def sensor_community():
+def sensor_community(city):
     """Народные датчики Sensor.Community (luftdaten), без ключа."""
     src = _empty("sensor_community", "Sensor.Community (народные датчики)", "sensor",
-                 "https://maps.sensor.community/#11/51.13/71.43")
+                 "https://maps.sensor.community/#11/%s/%s" % (city["lat"], city["lon"]))
     d = http_json("https://data.sensor.community/airrohr/v1/filter/area=%s,%s,25"
-                  % (config.LAT, config.LON), timeout=60)
+                  % (city["lat"], city["lon"]), timeout=60)
     by_loc = {}
     for x in d:
         vals = {v["value_type"]: v["value"] for v in x.get("sensordatavalues", [])}
@@ -193,10 +193,10 @@ def _utc_to_local(ts):
 
 
 # -------------------------------------------------------------------- AirKaz
-def airkaz():
+def airkaz(city):
     """Датчики AirKaz.org: данные встроены в страницу как JSON (var sensors_data)."""
-    src = _empty("airkaz", "AirKaz.org (датчики по районам)", "sensor", "https://airkaz.org/astana.php")
-    page = http_get("https://airkaz.org/astana.php", headers={"User-Agent": "Mozilla/5.0"})
+    src = _empty("airkaz", "AirKaz.org (датчики по районам)", "sensor", "https://airkaz.org/%s.php" % city["airkaz"])
+    page = http_get(src["url"], headers={"User-Agent": "Mozilla/5.0"})
     i = page.find("var sensors_data = ")
     if i < 0:
         raise RuntimeError("структура страницы AirKaz изменилась")
@@ -215,7 +215,7 @@ def airkaz():
             lat, lon = float(x["lat"]), float(x["lng"])
         except (TypeError, ValueError):
             continue
-        if distance_km(lat, lon, config.LAT, config.LON) > 30:
+        if distance_km(lat, lon, city["lat"], city["lon"]) > 30:
             continue
         total += 1
         if x.get("pm25") in (None, ""):
@@ -232,7 +232,7 @@ def airkaz():
     src["stations"] = stations
     fresh = [s["pm25"] for s in stations if s["fresh"]]
     if not fresh:
-        src["error"] = "в Астане %d датчиков AirKaz, но ни один не присылает свежих данных" % total
+        src["error"] = "%s %d датчиков AirKaz, но ни один не присылает свежих данных" % (city["in"][0].upper() + city["in"][1:], total)
         return src
     src.update(ok=True, pm25=round(statistics.median(fresh), 1),
                updated=max(s["updated"] for s in stations if s["fresh"]))
@@ -242,7 +242,7 @@ def airkaz():
 
 
 # ---------------------------------------------------------------- Казгидромет
-def kazhydromet():
+def kazhydromet(city=None):
     """Ежедневный бюллетень Казгидромета (НМУ). Публикуется только RAR-архивом,
     поэтому берём ссылку и дату свежего выпуска, а не текст предупреждения."""
     src = _empty("kazhydromet", "Казгидромет: бюллетень НМУ", "official",
@@ -271,17 +271,18 @@ ALL = [
 SOURCE_DEADLINE_S = 90   # жёсткий предел на один источник: таймаут сокета не спасает от медленной «струйки»
 
 
-def run_all(deadline=SOURCE_DEADLINE_S):
+def run_all(city=None, deadline=SOURCE_DEADLINE_S):
     """Все источники параллельно, каждый в фоновом (daemon) потоке с общим пределом времени.
     Зависший источник помечается недоступным и не задерживает ни остальных, ни выход программы."""
     import threading
     import time
 
+    city = city or config.CITIES[0]
     results = {}
 
     def worker(fn):
         try:
-            results[fn.__name__] = ("ok", fn())
+            results[fn.__name__] = ("ok", fn(city))
         except Exception as e:
             results[fn.__name__] = ("err", str(e) if isinstance(e, RuntimeError)
                                     else "%s: %s" % (type(e).__name__, e))

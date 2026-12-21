@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Мониторинг воздуха в Астане: сбор → расчёт → история → дашборд → Telegram.
+"""Мониторинг воздуха (Астана, Усть-Каменогорск): сбор → расчёт → история → дашборд → Telegram.
 
-  python run.py                 # режим auto: утренняя сводка (если ещё не было) или проверка на резкий рост
+  python run.py                 # режим auto: сводка, если сейчас её окно (7:30, 13:00, 19:00) и её ещё не было,
+                                # иначе проверка на резкий рост
   python run.py --mode daily    # принудительно отправить утреннюю сводку
+  python run.py --mode day      # принудительно отправить дневную сводку
   python run.py --mode evening  # принудительно отправить вечернюю сводку
+  python run.py --city oskemen  # только один город
   python run.py --mode check    # только проверка на резкий рост
   python run.py --no-send       # ничего не отправлять (локальная проверка)
 """
@@ -20,8 +23,9 @@ DOCS = os.path.join(ROOT, "docs")
 # Окна сводок по времени Астаны: (не раньше, не позже). Если Actions опоздал или пропустил
 # запуск, сводку отправит следующий запуск внутри окна; дважды за день одна сводка не придёт.
 SLOTS = {
-    "morning": ((7, 15), 13),
-    "evening": ((19, 15), 23),
+    "morning": ((7, 20), 12),   # ~7:30
+    "day": ((12, 50), 18),      # ~13:00
+    "evening": ((18, 50), 23),  # ~19:00
 }
 
 
@@ -63,7 +67,7 @@ def build_report(src_list, history, now):
         "day_mean": day_mean, "day_mean_basis": day_mean_basis,
         "model_mean24": analysis.model_mean_24h(om, now),
         "pollutants": pol,
-        "advice": config.ADVICE.get(level["key"], ["Нет данных — ориентируйтесь на aqicn.org/city/astana."]),
+        "advice": config.ADVICE.get(level["key"], ["Нет данных — ориентируйтесь на aqicn.org."]),
         "smog": analysis.smog_risk(om, now),
         "forecast": analysis.daily_forecast(om, now.strftime("%Y-%m-%d")),
         "discrepancies": analysis.discrepancies(src_list, main),
@@ -73,19 +77,49 @@ def build_report(src_list, history, now):
     }
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["auto", "daily", "evening", "check"], default="auto")
-    ap.add_argument("--no-send", action="store_true")
-    args = ap.parse_args()
+def city_nav(current):
+    """Переключатель городов в шапке дашборда. Главный город в корне сайта, остальные в docs/<slug>/."""
+    import html
+    root = "./" if current is config.CITIES[0] else "../"
+    links = []
+    for c in config.CITIES:
+        href = root if c is config.CITIES[0] else root + c["slug"] + "/"
+        links.append('<a href="%s"%s>%s</a>' % (href, ' class="on"' if c is current else "",
+                                                html.escape(c["name"])))
+    return '<nav class="nav">%s</nav>' % "".join(links)
 
-    now = sources.now_local().replace(second=0, microsecond=0)
-    src_list = sources.run_all()
+
+def city_dir(city):
+    return DOCS if city is config.CITIES[0] else os.path.join(DOCS, city["slug"])
+
+
+def city_url(base, city):
+    if not base or city is config.CITIES[0]:
+        return base
+    return base.rstrip("/") + "/" + city["slug"] + "/"
+
+
+def city_state(state, city):
+    """Состояние уведомлений по городу. Старые ключи верхнего уровня (до двух городов) — это Астана."""
+    cities = state.setdefault("cities", {})
+    if city["slug"] not in cities:
+        cs = {}
+        if city is config.CITIES[0]:
+            for k in ("last_morning_date", "last_evening_date", "last_sent_pm25", "last_alert_time"):
+                if k in state:
+                    cs[k] = state.pop(k)
+        cities[city["slug"]] = cs
+    return cities[city["slug"]]
+
+
+def process_city(city, args, now, state, base_url):
+    print("\n==== %s" % city["name"])
+    src_list = sources.run_all(city)
     for s in src_list:
         status = "ok  " if s["ok"] else "нет "
         print("%s %-38s PM2.5=%-6s %s" % (status, s["name"], s["pm25"], s["error"] or ""))
 
-    history = storage.load_history()
+    history = storage.load_history(city)
     r = build_report(src_list, history, now)
     print("Итог: PM2.5=%s (%s) → %s, AQI %s, ×%s ВОЗ, ×%s ПДК; смог: %s"
           % (r["pm25"], r["basis"], r["level"]["name"], r["aqi"], r["times_who"], r["times_pdk"], r["smog"]["level"]))
@@ -103,53 +137,77 @@ def main():
         # локальная проверка: историю в репозитории не трогаем, точку добавляем только в память
         history = history + [dict(row)]
     else:
-        storage.append_history(row)
-        history = storage.load_history()
+        storage.append_history(row, city)
+        history = storage.load_history(city)
 
-    url = dashboard_url()
-    os.makedirs(os.path.join(DOCS, "data"), exist_ok=True)
-    with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as f:
-        f.write(dashboard.render(r, history, url))
+    url = city_url(base_url, city)
+    out = city_dir(city)
+    os.makedirs(os.path.join(out, "data"), exist_ok=True)
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(dashboard.render(r, history, url, city, city_nav(city)))
     latest = {k: v for k, v in r.items() if k not in ("now", "sources")}
+    latest["city"] = city["name"]
     latest["sources"] = [{k: v for k, v in s.items() if k not in ("hourly", "weather")} for s in src_list]
-    with open(os.path.join(DOCS, "data", "latest.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out, "data", "latest.json"), "w", encoding="utf-8") as f:
         json.dump(latest, f, ensure_ascii=False, indent=1, default=str)
-    if os.path.exists(storage.HISTORY):
-        with open(storage.HISTORY, encoding="utf-8") as fi, \
-                open(os.path.join(DOCS, "data", "history.csv"), "w", encoding="utf-8") as fo:
+    hp = storage.history_path(city)
+    if os.path.exists(hp):
+        with open(hp, encoding="utf-8") as fi, \
+                open(os.path.join(out, "data", "history.csv"), "w", encoding="utf-8") as fo:
             fo.write(fi.read())
-    print("Дашборд: docs/index.html")
+    print("Дашборд: %s" % os.path.relpath(os.path.join(out, "index.html"), ROOT))
 
     # ---- уведомления
-    state = storage.load_state()
+    cs = city_state(state, city)
     today = now.strftime("%Y-%m-%d")
     mode = {"daily": "morning"}.get(args.mode, args.mode)
     if mode == "auto":
         mode = "check"
         for slot in SLOTS:
-            if in_window(slot, now) and state.get("last_%s_date" % slot) != today:
+            if in_window(slot, now) and cs.get("last_%s_date" % slot) != today:
                 mode = slot
 
     if mode in SLOTS:
-        text = telegram.daily_message(r, url, mode)
+        text = telegram.daily_message(r, url, mode, city)
         print("\n" + text + "\n")
-        shot = None
-        if not args.no_send:
-            shot = snapshot.capture(os.path.join(DOCS, "index.html"),
-                                    os.path.join(ROOT, "data", "_dashboard.png"))
-        if not args.no_send and telegram.send_report(text, shot) and in_window(mode, now):
+        shot_path = os.path.join(ROOT, "data", "_dashboard-%s.png" % city["slug"])
+        shot = snapshot.capture(os.path.join(out, "index.html"), shot_path) if (args.shot or not args.no_send) else None
+        if shot:
+            print("Картинка: %s" % shot)
+        if not args.no_send and telegram.send_report(text, shot, "Дашборд — воздух " + city["in"]) \
+                and in_window(mode, now):
             # ручной запуск вне окна (проверка ночью) не засчитывается за сводку дня
-            state["last_%s_date" % mode] = today
-            state["last_sent_pm25"] = r["pm25"]
+            cs["last_%s_date" % mode] = today
+            cs["last_sent_pm25"] = r["pm25"]
     else:
-        reason = analysis.spike_alert(r["pm25"], state, now)
+        reason = analysis.spike_alert(r["pm25"], cs, now)
         if reason:
-            text = telegram.alert_message(r, reason, url)
+            text = telegram.alert_message(r, reason, url, city)
             print("\n" + text + "\n")
             if not args.no_send and telegram.send(text):
-                state.update(last_alert_time=now.isoformat(), last_sent_pm25=r["pm25"])
+                cs.update(last_alert_time=now.isoformat(), last_sent_pm25=r["pm25"])
         else:
             print("Резкого роста нет — алерт не нужен.")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["auto", "daily", "day", "evening", "check"], default="auto")
+    ap.add_argument("--no-send", action="store_true")
+    ap.add_argument("--shot", action="store_true", help="сделать картинку дашборда и при --no-send")
+    ap.add_argument("--city", help="только этот город (slug), например oskemen")
+    args = ap.parse_args()
+
+    now = sources.now_local().replace(second=0, microsecond=0)
+    state = storage.load_state()
+    base_url = dashboard_url()
+    for city in config.CITIES:
+        if args.city and city["slug"] != args.city:
+            continue
+        try:
+            process_city(city, args, now, state, base_url)
+        except Exception as e:  # сбой одного города не должен лишать сводки другой
+            print("Ошибка (%s): %s: %s" % (city["name"], type(e).__name__, e))
     if not args.no_send:
         storage.save_state(state)
     return 0

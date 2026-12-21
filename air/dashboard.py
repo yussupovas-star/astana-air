@@ -135,7 +135,7 @@ def daily_history(om, history, now, days=14):
 
 
 # ----------------------------------------------------------------- страница
-def render(r, history, url):
+def render(r, history, url, city=None, nav=""):
     now = r["now"]
     lv = r["level"]
     by = {s["id"]: s for s in r["sources"]}
@@ -249,6 +249,7 @@ def render(r, history, url):
         mean_line = "За 24 ч по модели в среднем %s мкг/м³" % f0(r["model_mean24"])
 
     return TEMPLATE.format(
+        city_in=e((city or config.CITIES[0])["in"]), nav=nav,
         bg=lv["bg"], fg=lv["fg"], level=e(lv["name"]), pm25=f0(r["pm25"]),
         tw=f1(r["times_who"]), tp=f1(r["times_pdk"]), aqi=r["aqi"] if r["aqi"] is not None else "—",
         aqi_name=e(r["aqi_name"]), basis=e(r["basis"]), mean_line=e(mean_line),
@@ -275,7 +276,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="{bg}">
-<title>Воздух в Астане: {pm25} мкг/м³ — {level}</title>
+<title>Воздух {city_in}: {pm25} мкг/м³ — {level}</title>
 <style>
 :root {{ --ink:#16181d; --mut:#646b78; --line:#e4e6eb; --card:#fff; --page:#f3f4f7; }}
 * {{ box-sizing:border-box; }}
@@ -283,6 +284,9 @@ body {{ margin:0; font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Rob
 a {{ color:#1d5fd1; }}
 .hero {{ background:{bg}; color:{fg}; padding:22px 18px 26px; padding-top:max(22px, env(safe-area-inset-top)); }}
 .wrap {{ max-width:860px; margin:0 auto; }}
+.nav {{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }}
+.nav a {{ color:inherit; text-decoration:none; font-size:14px; font-weight:600; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.18); }}
+.nav a.on {{ background:rgba(255,255,255,.92); color:#16181d; }}
 .city {{ font-size:15px; opacity:.85; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }}
 .big {{ display:flex; align-items:flex-end; gap:14px; margin-top:10px; flex-wrap:wrap; }}
 .val {{ font-size:84px; font-weight:800; line-height:.9; letter-spacing:-2px; }}
@@ -337,7 +341,8 @@ footer {{ font-size:12.5px; color:var(--mut); padding:4px 6px; }}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <div class="city"><span><b>Воздух в Астане</b> · {updated}</span><span>{weather}</span></div>
+  {nav}
+  <div class="city"><span><b>Воздух {city_in}</b> · {updated}</span><span>{weather}</span></div>
   <div class="big"><div class="val">{pm25}</div><div class="unit">мкг/м³ PM2.5<br>AQI (США) {aqi} · {aqi_name}</div></div>
   <div class="lvl">{level}</div>
   <div class="times">
