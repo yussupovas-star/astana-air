@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22 22:43",
- "pm25": 9.6,
+ "generated": "2026-12-23 01:03",
+ "pm25": 11.1,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,47 +12,30 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 52,
+ "aqi": 55,
  "aqi_name": "умеренный",
- "times_who": 0.6,
+ "times_who": 0.7,
  "times_pdk": 0.3,
- "mean24": 12.9,
- "day_mean": 12.9,
- "day_mean_basis": "по замерам за день",
- "model_mean24": 14.0,
+ "mean24": 12.5,
+ "day_mean": 10.8,
+ "day_mean_basis": "по модели",
+ "model_mean24": 13.0,
  "pollutants": {
-  "pm25": 9.6,
-  "pm10": 10.0,
-  "no2": 8.0,
-  "so2": 9.9,
-  "co": 209.0,
+  "pm25": 11.1,
+  "pm10": 11.4,
+  "no2": 7.4,
+  "so2": 11.2,
+  "co": 222.0,
   "o3": 49.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
-  "level": "high",
-  "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
-  "calm_hours": 19,
-  "stagnant_hours": 18,
-  "tmin": -24,
-  "wind_min": 0.2
+  "level": "unknown",
+  "text": "Нет прогноза погоды для оценки инверсии."
  },
  "forecast": [
-  {
-   "date": "2026-12-22",
-   "mean": 13.6,
-   "max": 23.5,
-   "level": {
-    "key": "green",
-    "name": "Чисто",
-    "bg": "#1f9d55",
-    "fg": "#ffffff",
-    "index": 0
-   },
-   "times_who": 0.9
-  },
   {
    "date": "2026-12-23",
    "mean": 14.3,
@@ -104,13 +87,26 @@
     "index": 1
    },
    "times_who": 1.1
+  },
+  {
+   "date": "2026-12-27",
+   "mean": 19.2,
+   "max": 22.4,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.3
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 9.6,
+   "pm25": 11.1,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -126,19 +122,20 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-22T22:00",
-   "pm25": 9.6,
+   "updated": "2026-12-23T01:00",
+   "pm25": 11.1,
    "pollutants": {
-    "pm25": 9.6,
-    "pm10": 10.0,
-    "no2": 8.0,
-    "so2": 9.9,
-    "co": 209.0,
+    "pm25": 11.1,
+    "pm10": 11.4,
+    "no2": 7.4,
+    "so2": 11.2,
+    "co": 222.0,
     "o3": 49.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 60
+   "us_aqi": 58,
+   "weather_error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "id": "waqi",
@@ -170,9 +167,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/oskemen.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
