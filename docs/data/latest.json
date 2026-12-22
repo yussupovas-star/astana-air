@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 14:32",
+ "generated": "2026-12-22 14:36",
  "pm25": 20.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,8 +16,8 @@
  "aqi_name": "умеренный",
  "times_who": 1.4,
  "times_pdk": 0.6,
- "mean24": 10.0,
- "day_mean": 9.9,
+ "mean24": 10.9,
+ "day_mean": 11.2,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 14.4,
  "pollutants": {
@@ -34,8 +34,12 @@
   "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
-  "level": "unknown",
-  "text": "Нет прогноза погоды для оценки инверсии."
+  "level": "low",
+  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
+  "calm_hours": 0,
+  "stagnant_hours": 0,
+  "tmin": -22,
+  "wind_min": 2.2
  },
  "forecast": [
   {
@@ -116,9 +120,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 1.6,
-   "diff": -18.7,
-   "ratio": 0.08,
+   "pm25": 1.9,
+   "diff": -18.4,
+   "ratio": 0.09,
    "flag": true
   }
  ],
@@ -144,8 +148,7 @@
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 59,
-   "weather_error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+   "us_aqi": 59
   },
   {
    "id": "waqi",
@@ -167,19 +170,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-22 14:30",
-   "pm25": 1.6,
+   "updated": "2026-12-22 14:36",
+   "pm25": 1.9,
    "pollutants": {
-    "pm25": 1.6
+    "pm25": 1.9
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 1.6,
-     "pm10": 5.0,
-     "updated": "2026-12-22 14:30",
+     "pm25": 1.9,
+     "pm10": 9.9,
+     "updated": "2026-12-22 14:36",
      "fresh": true,
      "indoor": false
     }
