@@ -1,45 +1,43 @@
 {
- "generated": "2026-12-22 07:26",
- "pm25": 20.8,
+ "generated": "2026-12-22 14:13",
+ "pm25": 8.7,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
  ],
  "level": {
-  "key": "yellow",
-  "name": "Умеренно",
-  "bg": "#f2c200",
-  "fg": "#1b1b1b",
-  "index": 1
+  "key": "green",
+  "name": "Чисто",
+  "bg": "#1f9d55",
+  "fg": "#ffffff",
+  "index": 0
  },
- "aqi": 73,
- "aqi_name": "умеренный",
- "times_who": 1.4,
- "times_pdk": 0.6,
- "mean24": 16.9,
- "day_mean": 18.5,
+ "aqi": 48,
+ "aqi_name": "хороший",
+ "times_who": 0.6,
+ "times_pdk": 0.2,
+ "mean24": 16.0,
+ "day_mean": 16.9,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 16.9,
+ "model_mean24": 16.3,
  "pollutants": {
-  "pm25": 20.8,
-  "pm10": 23.2,
-  "no2": 7.7,
-  "so2": 14.5,
-  "co": 291.0,
-  "o3": 67.0
+  "pm25": 8.7,
+  "pm10": 9.2,
+  "no2": 7.3,
+  "so2": 15.0,
+  "co": 249.0,
+  "o3": 60.0
  },
  "advice": [
-  "Выше нормы ВОЗ, но в пределах ПДК РК.",
-  "Астматикам и детям — без долгих нагрузок на улице.",
-  "Проветривать коротко, по 5–10 минут."
+  "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
   "level": "high",
   "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
-  "calm_hours": 15,
-  "stagnant_hours": 11,
-  "tmin": -23,
-  "wind_min": 0.1
+  "calm_hours": 18,
+  "stagnant_hours": 14,
+  "tmin": -24,
+  "wind_min": 0.2
  },
  "forecast": [
   {
@@ -112,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 20.8,
+   "pm25": 8.7,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -128,15 +126,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-22T07:00",
-   "pm25": 20.8,
+   "updated": "2026-12-22T14:00",
+   "pm25": 8.7,
    "pollutants": {
-    "pm25": 20.8,
-    "pm10": 23.2,
-    "no2": 7.7,
-    "so2": 14.5,
-    "co": 291.0,
-    "o3": 67.0
+    "pm25": 8.7,
+    "pm10": 9.2,
+    "no2": 7.3,
+    "so2": 15.0,
+    "co": 249.0,
+    "o3": 60.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -159,9 +157,9 @@
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
-   "url": "https://maps.sensor.community/#11/49.95/82.61",
+   "url": "",
    "ok": false,
-   "error": "нет активных уличных датчиков",
+   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
@@ -172,9 +170,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/oskemen.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
@@ -188,13 +186,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13713/file/6b28f0f0c586821-12-2026-rus.rar",
-   "bulletin_date": "21.12.2026"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13728/file/6b2a38320f4bb22-12-2026-rus.rar",
+   "bulletin_date": "22.12.2026"
   }
  ]
 }

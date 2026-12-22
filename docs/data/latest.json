@@ -1,43 +1,45 @@
 {
- "generated": "2026-12-22 07:26",
- "pm25": 9.7,
+ "generated": "2026-12-22 14:13",
+ "pm25": 20.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
  ],
  "level": {
-  "key": "green",
-  "name": "Чисто",
-  "bg": "#1f9d55",
-  "fg": "#ffffff",
-  "index": 0
+  "key": "yellow",
+  "name": "Умеренно",
+  "bg": "#f2c200",
+  "fg": "#1b1b1b",
+  "index": 1
  },
- "aqi": 52,
+ "aqi": 72,
  "aqi_name": "умеренный",
- "times_who": 0.6,
- "times_pdk": 0.3,
- "mean24": 8.1,
- "day_mean": 5.8,
+ "times_who": 1.4,
+ "times_pdk": 0.6,
+ "mean24": 8.8,
+ "day_mean": 8.2,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 11.7,
+ "model_mean24": 14.4,
  "pollutants": {
-  "pm25": 9.7,
-  "pm10": 10.8,
-  "no2": 9.9,
-  "so2": 16.0,
-  "co": 879.0,
-  "o3": 58.0
+  "pm25": 20.3,
+  "pm10": 21.6,
+  "no2": 12.5,
+  "so2": 19.8,
+  "co": 466.0,
+  "o3": 54.0
  },
  "advice": [
-  "Можно проветривать и гулять без ограничений."
+  "Выше нормы ВОЗ, но в пределах ПДК РК.",
+  "Астматикам и детям — без долгих нагрузок на улице.",
+  "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
   "level": "low",
   "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
-  "calm_hours": 2,
-  "stagnant_hours": 2,
-  "tmin": -24,
-  "wind_min": 1.9
+  "calm_hours": 0,
+  "stagnant_hours": 0,
+  "tmin": -22,
+  "wind_min": 2.2
  },
  "forecast": [
   {
@@ -110,17 +112,9 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 9.7,
+   "pm25": 20.3,
    "diff": 0.0,
    "ratio": 1.0,
-   "flag": false
-  },
-  {
-   "id": "sensor_community",
-   "name": "Sensor.Community (народные датчики)",
-   "pm25": 1.0,
-   "diff": -8.7,
-   "ratio": 0.1,
    "flag": false
   }
  ],
@@ -134,19 +128,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-22T07:00",
-   "pm25": 9.7,
+   "updated": "2026-12-22T14:00",
+   "pm25": 20.3,
    "pollutants": {
-    "pm25": 9.7,
-    "pm10": 10.8,
-    "no2": 9.9,
-    "so2": 16.0,
-    "co": 879.0,
-    "o3": 58.0
+    "pm25": 20.3,
+    "pm10": 21.6,
+    "no2": 12.5,
+    "so2": 19.8,
+    "co": 466.0,
+    "o3": 54.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 55
+   "us_aqi": 59
   },
   {
    "id": "waqi",
@@ -165,35 +159,22 @@
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
-   "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": true,
-   "error": null,
-   "updated": "2026-12-22 07:20",
-   "pm25": 1.0,
-   "pollutants": {
-    "pm25": 1.0
-   },
-   "stations": [
-    {
-     "name": "Датчик #98310",
-     "lat": 51.11497414122,
-     "lon": 71.43156572746,
-     "pm25": 1.0,
-     "pm10": 3.7,
-     "updated": "2026-12-22 07:20",
-     "fresh": true,
-     "indoor": false
-    }
-   ],
-   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
+   "url": "",
+   "ok": false,
+   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+   "updated": null,
+   "pm25": null,
+   "pollutants": {},
+   "stations": [],
+   "note": null
   },
   {
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/astana.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
@@ -207,13 +188,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13713/file/6b28f0f0c586821-12-2026-rus.rar",
-   "bulletin_date": "21.12.2026"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13728/file/6b2a38320f4bb22-12-2026-rus.rar",
+   "bulletin_date": "22.12.2026"
   }
  ]
 }
