@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 14:13",
+ "generated": "2026-12-22 14:32",
  "pm25": 20.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,8 +16,8 @@
  "aqi_name": "умеренный",
  "times_who": 1.4,
  "times_pdk": 0.6,
- "mean24": 8.8,
- "day_mean": 8.2,
+ "mean24": 10.0,
+ "day_mean": 9.9,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 14.4,
  "pollutants": {
@@ -34,12 +34,8 @@
   "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
-  "level": "low",
-  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
-  "calm_hours": 0,
-  "stagnant_hours": 0,
-  "tmin": -22,
-  "wind_min": 2.2
+  "level": "unknown",
+  "text": "Нет прогноза погоды для оценки инверсии."
  },
  "forecast": [
   {
@@ -116,6 +112,14 @@
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
+  },
+  {
+   "id": "sensor_community",
+   "name": "Sensor.Community (народные датчики)",
+   "pm25": 1.6,
+   "diff": -18.7,
+   "ratio": 0.08,
+   "flag": true
   }
  ],
  "model_bias": null,
@@ -140,7 +144,8 @@
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 59
+   "us_aqi": 59,
+   "weather_error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "id": "waqi",
@@ -159,22 +164,35 @@
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
-   "url": "",
-   "ok": false,
-   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
-   "stations": [],
-   "note": null
+   "url": "https://maps.sensor.community/#11/51.13/71.43",
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-22 14:30",
+   "pm25": 1.6,
+   "pollutants": {
+    "pm25": 1.6
+   },
+   "stations": [
+    {
+     "name": "Датчик #98310",
+     "lat": 51.11497414122,
+     "lon": 71.43156572746,
+     "pm25": 1.6,
+     "pm10": 5.0,
+     "updated": "2026-12-22 14:30",
+     "fresh": true,
+     "indoor": false
+    }
+   ],
+   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
   },
   {
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/astana.php",
+   "url": "",
    "ok": false,
-   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
