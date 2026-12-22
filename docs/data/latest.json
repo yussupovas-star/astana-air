@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 01:25",
+ "generated": "2026-12-23 01:33",
  "pm25": 12.8,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,9 +16,9 @@
  "aqi_name": "умеренный",
  "times_who": 0.9,
  "times_pdk": 0.4,
- "mean24": 14.8,
- "day_mean": 13.7,
- "day_mean_basis": "по модели",
+ "mean24": 14.7,
+ "day_mean": 12.8,
+ "day_mean_basis": "по замерам за день",
  "model_mean24": 15.7,
  "pollutants": {
   "pm25": 12.8,
@@ -118,9 +118,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 1.2,
-   "diff": -11.6,
-   "ratio": 0.09,
+   "pm25": 0.6,
+   "diff": -12.2,
+   "ratio": 0.05,
    "flag": true
   }
  ],
@@ -168,19 +168,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-23 01:20",
-   "pm25": 1.2,
+   "updated": "2026-12-23 01:32",
+   "pm25": 0.6,
    "pollutants": {
-    "pm25": 1.2
+    "pm25": 0.6
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 1.2,
-     "pm10": 2.8,
-     "updated": "2026-12-23 01:20",
+     "pm25": 0.6,
+     "pm10": 1.5,
+     "updated": "2026-12-23 01:32",
      "fresh": true,
      "indoor": false
     }
