@@ -1,33 +1,123 @@
 {
- "generated": "2026-12-23 20:21",
- "pm25": null,
- "basis": "нет данных",
- "used": [],
+ "generated": "2026-12-23 20:45",
+ "pm25": 17.7,
+ "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
+ "used": [
+  "open_meteo"
+ ],
  "level": {
-  "key": "unknown",
-  "name": "Нет данных",
-  "bg": "#8a8f98",
-  "fg": "#ffffff",
-  "index": -1
+  "key": "yellow",
+  "name": "Умеренно",
+  "bg": "#f2c200",
+  "fg": "#1b1b1b",
+  "index": 1
  },
- "aqi": null,
- "aqi_name": "—",
- "times_who": null,
- "times_pdk": null,
- "mean24": 12.5,
- "day_mean": 14.0,
+ "aqi": 67,
+ "aqi_name": "умеренный",
+ "times_who": 1.2,
+ "times_pdk": 0.5,
+ "mean24": 13.4,
+ "day_mean": 14.6,
  "day_mean_basis": "по замерам за день",
- "model_mean24": null,
- "pollutants": {},
+ "model_mean24": 15.8,
+ "pollutants": {
+  "pm25": 17.7,
+  "pm10": 18.1,
+  "no2": 12.5,
+  "so2": 18.4,
+  "co": 433.0,
+  "o3": 46.0
+ },
  "advice": [
-  "Нет данных — ориентируйтесь на aqicn.org."
+  "Выше нормы ВОЗ, но в пределах ПДК РК.",
+  "Астматикам и детям — без долгих нагрузок на улице.",
+  "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
-  "level": "unknown",
-  "text": "Нет прогноза погоды для оценки инверсии."
+  "level": "low",
+  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
+  "calm_hours": 0,
+  "stagnant_hours": 0,
+  "tmin": -20,
+  "wind_min": 4.5
  },
- "forecast": [],
- "discrepancies": [],
+ "forecast": [
+  {
+   "date": "2026-12-23",
+   "mean": 16.3,
+   "max": 21.9,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.1
+  },
+  {
+   "date": "2026-12-24",
+   "mean": 8.8,
+   "max": 12.5,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.6
+  },
+  {
+   "date": "2026-12-25",
+   "mean": 10.5,
+   "max": 16.9,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.7
+  },
+  {
+   "date": "2026-12-26",
+   "mean": 14.2,
+   "max": 23.2,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.9
+  },
+  {
+   "date": "2026-12-27",
+   "mean": 25.0,
+   "max": 38.0,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.7
+  }
+ ],
+ "discrepancies": [
+  {
+   "id": "open_meteo",
+   "name": "Open-Meteo (модель CAMS)",
+   "pm25": 17.7,
+   "diff": 0.0,
+   "ratio": 1.0,
+   "flag": false
+  }
+ ],
  "model_bias": null,
  "city": "Усть-Каменогорск",
  "sources": [
@@ -35,14 +125,22 @@
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
    "kind": "model",
-   "url": "",
-   "ok": false,
-   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
+   "url": "https://open-meteo.com/en/docs/air-quality-api",
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-23T20:00",
+   "pm25": 17.7,
+   "pollutants": {
+    "pm25": 17.7,
+    "pm10": 18.1,
+    "no2": 12.5,
+    "so2": 18.4,
+    "co": 433.0,
+    "o3": 46.0
+   },
    "stations": [],
-   "note": null
+   "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
+   "us_aqi": 62
   },
   {
    "id": "waqi",
@@ -74,9 +172,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/oskemen.php",
+   "url": "",
    "ok": false,
-   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
