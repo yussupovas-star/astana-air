@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 14:05",
+ "generated": "2026-12-23 14:51",
  "pm25": null,
  "basis": "нет данных",
  "used": [],
@@ -14,7 +14,7 @@
  "aqi_name": "—",
  "times_who": null,
  "times_pdk": null,
- "mean24": 10.7,
+ "mean24": 11.4,
  "day_mean": 13.2,
  "day_mean_basis": "по замерам за день",
  "model_mean24": null,
