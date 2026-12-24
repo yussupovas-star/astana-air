@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-25 00:58",
- "pm25": 6.8,
+ "generated": "2026-12-25 01:15",
+ "pm25": 6.5,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 38,
+ "aqi": 36,
  "aqi_name": "хороший",
- "times_who": 0.5,
+ "times_who": 0.4,
  "times_pdk": 0.2,
- "mean24": 7.7,
- "day_mean": 6.8,
+ "mean24": 7.6,
+ "day_mean": 6.7,
  "day_mean_basis": "по модели",
- "model_mean24": 9.0,
+ "model_mean24": 8.7,
  "pollutants": {
-  "pm25": 6.8,
-  "pm10": 7.1,
-  "no2": 3.1,
-  "so2": 3.9,
-  "co": 203.0,
-  "o3": 73.0
+  "pm25": 6.5,
+  "pm10": 6.8,
+  "no2": 2.8,
+  "so2": 3.2,
+  "co": 199.0,
+  "o3": 74.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -110,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 6.8,
+   "pm25": 6.5,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -126,19 +126,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-25T00:00",
-   "pm25": 6.8,
+   "updated": "2026-12-25T01:00",
+   "pm25": 6.5,
    "pollutants": {
-    "pm25": 6.8,
-    "pm10": 7.1,
-    "no2": 3.1,
-    "so2": 3.9,
-    "co": 203.0,
-    "o3": 73.0
+    "pm25": 6.5,
+    "pm10": 6.8,
+    "no2": 2.8,
+    "so2": 3.2,
+    "co": 199.0,
+    "o3": 74.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 51
+   "us_aqi": 50
   },
   {
    "id": "waqi",
@@ -170,9 +170,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/oskemen.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
