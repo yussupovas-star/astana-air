@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 14:21",
+ "generated": "2026-12-24 14:27",
  "pm25": 7.2,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,8 +16,8 @@
  "aqi_name": "хороший",
  "times_who": 0.5,
  "times_pdk": 0.2,
- "mean24": 12.9,
- "day_mean": 10.1,
+ "mean24": 12.3,
+ "day_mean": 9.6,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 14.0,
  "pollutants": {
@@ -135,7 +135,7 @@
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
    "us_aqi": 60,
-   "weather_error": "HTTP Error 429: Too Many Requests"
+   "weather_error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "id": "waqi",

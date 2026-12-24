@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 14:21",
+ "generated": "2026-12-24 14:27",
  "pm25": 7.4,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,8 +16,8 @@
  "aqi_name": "хороший",
  "times_who": 0.5,
  "times_pdk": 0.2,
- "mean24": 8.8,
- "day_mean": 8.0,
+ "mean24": 8.7,
+ "day_mean": 7.9,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 10.3,
  "pollutants": {
@@ -32,8 +32,12 @@
   "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
-  "level": "unknown",
-  "text": "Нет прогноза погоды для оценки инверсии."
+  "level": "low",
+  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
+  "calm_hours": 0,
+  "stagnant_hours": 0,
+  "tmin": -12,
+  "wind_min": 2.6
  },
  "forecast": [
   {
@@ -134,8 +138,7 @@
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 53,
-   "weather_error": "HTTP Error 429: Too Many Requests"
+   "us_aqi": 53
   },
   {
    "id": "waqi",
