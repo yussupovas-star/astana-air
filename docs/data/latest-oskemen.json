@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24 14:27",
- "pm25": 7.2,
+ "generated": "2026-12-24 15:11",
+ "pm25": 6.9,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,33 +12,37 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 40,
+ "aqi": 38,
  "aqi_name": "хороший",
  "times_who": 0.5,
  "times_pdk": 0.2,
- "mean24": 12.3,
- "day_mean": 9.6,
+ "mean24": 11.8,
+ "day_mean": 9.2,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 14.0,
+ "model_mean24": 13.5,
  "pollutants": {
-  "pm25": 7.2,
-  "pm10": 7.5,
-  "no2": 2.2,
-  "so2": 5.9,
-  "co": 231.0,
+  "pm25": 6.9,
+  "pm10": 7.2,
+  "no2": 2.5,
+  "so2": 5.1,
+  "co": 236.0,
   "o3": 70.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
-  "level": "unknown",
-  "text": "Нет прогноза погоды для оценки инверсии."
+  "level": "low",
+  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
+  "calm_hours": 0,
+  "stagnant_hours": 0,
+  "tmin": -16,
+  "wind_min": 3.0
  },
  "forecast": [
   {
    "date": "2026-12-24",
-   "mean": 9.4,
+   "mean": 9.3,
    "max": 14.5,
    "level": {
     "key": "green",
@@ -51,8 +55,8 @@
   },
   {
    "date": "2026-12-25",
-   "mean": 9.5,
-   "max": 16.1,
+   "mean": 10.3,
+   "max": 17.4,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -60,12 +64,12 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.6
+   "times_who": 0.7
   },
   {
    "date": "2026-12-26",
-   "mean": 15.1,
-   "max": 24.2,
+   "mean": 15.4,
+   "max": 23.7,
    "level": {
     "key": "yellow",
     "name": "Умеренно",
@@ -77,8 +81,8 @@
   },
   {
    "date": "2026-12-27",
-   "mean": 24.2,
-   "max": 36.2,
+   "mean": 26.7,
+   "max": 35.9,
    "level": {
     "key": "yellow",
     "name": "Умеренно",
@@ -86,27 +90,27 @@
     "fg": "#1b1b1b",
     "index": 1
    },
-   "times_who": 1.6
+   "times_who": 1.8
   },
   {
    "date": "2026-12-28",
-   "mean": 15.5,
-   "max": 26.1,
+   "mean": 13.9,
+   "max": 23.1,
    "level": {
-    "key": "yellow",
-    "name": "Умеренно",
-    "bg": "#f2c200",
-    "fg": "#1b1b1b",
-    "index": 1
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
    },
-   "times_who": 1.0
+   "times_who": 0.9
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 7.2,
+   "pm25": 6.9,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -122,20 +126,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-24T14:00",
-   "pm25": 7.2,
+   "updated": "2026-12-24T15:00",
+   "pm25": 6.9,
    "pollutants": {
-    "pm25": 7.2,
-    "pm10": 7.5,
-    "no2": 2.2,
-    "so2": 5.9,
-    "co": 231.0,
+    "pm25": 6.9,
+    "pm10": 7.2,
+    "no2": 2.5,
+    "so2": 5.1,
+    "co": 236.0,
     "o3": 70.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 60,
-   "weather_error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+   "us_aqi": 59
   },
   {
    "id": "waqi",
@@ -180,16 +183,14 @@
    "id": "kazhydromet",
    "name": "Казгидромет: бюллетень НМУ",
    "kind": "official",
-   "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
-   "ok": true,
-   "error": null,
-   "updated": "2026-12-23",
+   "url": "",
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out",
+   "updated": null,
    "pm25": null,
    "pollutants": {},
    "stations": [],
-   "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13737/file/6b2ba13c0a92d23-12-2026-rus.rar",
-   "bulletin_date": "23.12.2026"
+   "note": null
   }
  ]
 }
