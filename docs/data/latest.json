@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 14:00",
+ "generated": "2026-12-24 14:21",
  "pm25": 7.4,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,8 +16,8 @@
  "aqi_name": "хороший",
  "times_who": 0.5,
  "times_pdk": 0.2,
- "mean24": 9.0,
- "day_mean": 8.1,
+ "mean24": 8.8,
+ "day_mean": 8.0,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 10.3,
  "pollutants": {
@@ -32,12 +32,8 @@
   "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
-  "level": "low",
-  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
-  "calm_hours": 0,
-  "stagnant_hours": 0,
-  "tmin": -12,
-  "wind_min": 2.6
+  "level": "unknown",
+  "text": "Нет прогноза погоды для оценки инверсии."
  },
  "forecast": [
   {
@@ -138,7 +134,8 @@
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 53
+   "us_aqi": 53,
+   "weather_error": "HTTP Error 429: Too Many Requests"
   },
   {
    "id": "waqi",
@@ -170,9 +167,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/astana.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
@@ -183,14 +180,16 @@
    "id": "kazhydromet",
    "name": "Казгидромет: бюллетень НМУ",
    "kind": "official",
-   "url": "",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out",
-   "updated": null,
+   "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-23",
    "pm25": null,
    "pollutants": {},
    "stations": [],
-   "note": null
+   "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13737/file/6b2ba13c0a92d23-12-2026-rus.rar",
+   "bulletin_date": "23.12.2026"
   }
  ]
 }
