@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-25 12:03",
- "pm25": 17.6,
+ "generated": "2026-12-25 14:13",
+ "pm25": 17.2,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#1b1b1b",
   "index": 1
  },
- "aqi": 67,
+ "aqi": 66,
  "aqi_name": "умеренный",
- "times_who": 1.2,
+ "times_who": 1.1,
  "times_pdk": 0.5,
- "mean24": 10.0,
- "day_mean": 11.9,
+ "mean24": 10.8,
+ "day_mean": 12.8,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 14.0,
+ "model_mean24": 14.8,
  "pollutants": {
-  "pm25": 17.6,
-  "pm10": 18.2,
-  "no2": 7.8,
-  "so2": 17.4,
-  "co": 304.0,
-  "o3": 66.0
+  "pm25": 17.2,
+  "pm10": 17.8,
+  "no2": 8.0,
+  "so2": 16.9,
+  "co": 300.0,
+  "o3": 65.0
  },
  "advice": [
   "Выше нормы ВОЗ, но в пределах ПДК РК.",
@@ -38,7 +38,7 @@
   "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
   "calm_hours": 0,
   "stagnant_hours": 0,
-  "tmin": -12,
+  "tmin": -11,
   "wind_min": 2.4
  },
  "forecast": [
@@ -112,7 +112,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 17.6,
+   "pm25": 17.2,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -128,19 +128,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-25T12:00",
-   "pm25": 17.6,
+   "updated": "2026-12-25T14:00",
+   "pm25": 17.2,
    "pollutants": {
-    "pm25": 17.6,
-    "pm10": 18.2,
-    "no2": 7.8,
-    "so2": 17.4,
-    "co": 304.0,
-    "o3": 66.0
+    "pm25": 17.2,
+    "pm10": 17.8,
+    "no2": 8.0,
+    "so2": 16.9,
+    "co": 300.0,
+    "o3": 65.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 59
+   "us_aqi": 60
   },
   {
    "id": "waqi",
@@ -172,9 +172,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/astana.php",
+   "url": "",
    "ok": false,
-   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-25 12:03",
- "pm25": 10.6,
+ "generated": "2026-12-25 14:13",
+ "pm25": 11.8,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 54,
+ "aqi": 56,
  "aqi_name": "умеренный",
- "times_who": 0.7,
+ "times_who": 0.8,
  "times_pdk": 0.3,
- "mean24": 7.7,
- "day_mean": 8.2,
+ "mean24": 8.1,
+ "day_mean": 8.9,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 9.9,
+ "model_mean24": 10.3,
  "pollutants": {
-  "pm25": 10.6,
-  "pm10": 11.2,
-  "no2": 3.8,
-  "so2": 7.1,
-  "co": 494.0,
-  "o3": 78.0
+  "pm25": 11.8,
+  "pm10": 12.5,
+  "no2": 5.5,
+  "so2": 10.6,
+  "co": 429.0,
+  "o3": 79.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -34,10 +34,10 @@
  "smog": {
   "level": "high",
   "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
-  "calm_hours": 11,
-  "stagnant_hours": 11,
+  "calm_hours": 14,
+  "stagnant_hours": 14,
   "tmin": -24,
-  "wind_min": 0.5
+  "wind_min": 0.2
  },
  "forecast": [
   {
@@ -110,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 10.6,
+   "pm25": 11.8,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -126,15 +126,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-25T12:00",
-   "pm25": 10.6,
+   "updated": "2026-12-25T14:00",
+   "pm25": 11.8,
    "pollutants": {
-    "pm25": 10.6,
-    "pm10": 11.2,
-    "no2": 3.8,
-    "so2": 7.1,
-    "co": 494.0,
-    "o3": 78.0
+    "pm25": 11.8,
+    "pm10": 12.5,
+    "no2": 5.5,
+    "so2": 10.6,
+    "co": 429.0,
+    "o3": 79.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -170,9 +170,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/oskemen.php",
+   "url": "",
    "ok": false,
-   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
