@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26 00:49",
- "pm25": 13.8,
+ "generated": "2026-12-26 01:06",
+ "pm25": 11.1,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 60,
+ "aqi": 55,
  "aqi_name": "умеренный",
- "times_who": 0.9,
- "times_pdk": 0.4,
- "mean24": 14.8,
- "day_mean": 13.8,
- "day_mean_basis": "по модели",
- "model_mean24": 14.5,
+ "times_who": 0.7,
+ "times_pdk": 0.3,
+ "mean24": 14.9,
+ "day_mean": 12.9,
+ "day_mean_basis": "по замерам за день",
+ "model_mean24": 14.4,
  "pollutants": {
-  "pm25": 13.8,
-  "pm10": 14.0,
-  "no2": 10.2,
-  "so2": 13.4,
-  "co": 367.0,
-  "o3": 57.0
+  "pm25": 11.1,
+  "pm10": 11.4,
+  "no2": 8.0,
+  "so2": 10.1,
+  "co": 288.0,
+  "o3": 58.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -37,7 +37,7 @@
   "calm_hours": 0,
   "stagnant_hours": 0,
   "tmin": -10,
-  "wind_min": 2.2
+  "wind_min": 2.3
  },
  "forecast": [
   {
@@ -110,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 13.8,
+   "pm25": 11.1,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -118,10 +118,10 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 2.7,
-   "diff": -11.1,
-   "ratio": 0.2,
-   "flag": true
+   "pm25": 2.8,
+   "diff": -8.3,
+   "ratio": 0.25,
+   "flag": false
   }
  ],
  "model_bias": null,
@@ -134,15 +134,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26T00:00",
-   "pm25": 13.8,
+   "updated": "2026-12-26T01:00",
+   "pm25": 11.1,
    "pollutants": {
-    "pm25": 13.8,
-    "pm10": 14.0,
-    "no2": 10.2,
-    "so2": 13.4,
-    "co": 367.0,
-    "o3": 57.0
+    "pm25": 11.1,
+    "pm10": 11.4,
+    "no2": 8.0,
+    "so2": 10.1,
+    "co": 288.0,
+    "o3": 58.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -168,19 +168,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26 00:47",
-   "pm25": 2.7,
+   "updated": "2026-12-26 01:04",
+   "pm25": 2.8,
    "pollutants": {
-    "pm25": 2.7
+    "pm25": 2.8
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 2.7,
-     "pm10": 10.5,
-     "updated": "2026-12-26 00:47",
+     "pm25": 2.8,
+     "pm10": 10.2,
+     "updated": "2026-12-26 01:04",
      "fresh": true,
      "indoor": false
     }
@@ -191,9 +191,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/astana.php",
+   "url": "",
    "ok": false,
-   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
