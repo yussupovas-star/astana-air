@@ -1,35 +1,37 @@
 {
- "generated": "2026-12-25 15:20",
- "pm25": 12.1,
+ "generated": "2026-12-25 20:21",
+ "pm25": 17.1,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
  ],
  "level": {
-  "key": "green",
-  "name": "Чисто",
-  "bg": "#1f9d55",
-  "fg": "#ffffff",
-  "index": 0
+  "key": "yellow",
+  "name": "Умеренно",
+  "bg": "#f2c200",
+  "fg": "#1b1b1b",
+  "index": 1
  },
- "aqi": 57,
+ "aqi": 66,
  "aqi_name": "умеренный",
- "times_who": 0.8,
- "times_pdk": 0.3,
- "mean24": 12.3,
- "day_mean": 13.2,
+ "times_who": 1.1,
+ "times_pdk": 0.5,
+ "mean24": 12.8,
+ "day_mean": 13.7,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 13.7,
+ "model_mean24": 14.1,
  "pollutants": {
-  "pm25": 12.1,
-  "pm10": 12.4,
-  "no2": 11.0,
-  "so2": 18.0,
-  "co": 374.0,
-  "o3": 61.0
+  "pm25": 17.1,
+  "pm10": 17.3,
+  "no2": 15.3,
+  "so2": 21.6,
+  "co": 568.0,
+  "o3": 54.0
  },
  "advice": [
-  "Можно проветривать и гулять без ограничений."
+  "Выше нормы ВОЗ, но в пределах ПДК РК.",
+  "Астматикам и детям — без долгих нагрузок на улице.",
+  "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
   "level": "low",
@@ -110,7 +112,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 12.1,
+   "pm25": 17.1,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -118,10 +120,10 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 3.4,
-   "diff": -8.7,
-   "ratio": 0.28,
-   "flag": false
+   "pm25": 1.9,
+   "diff": -15.2,
+   "ratio": 0.11,
+   "flag": true
   }
  ],
  "model_bias": null,
@@ -134,19 +136,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-25T15:00",
-   "pm25": 12.1,
+   "updated": "2026-12-25T20:00",
+   "pm25": 17.1,
    "pollutants": {
-    "pm25": 12.1,
-    "pm10": 12.4,
-    "no2": 11.0,
-    "so2": 18.0,
-    "co": 374.0,
-    "o3": 61.0
+    "pm25": 17.1,
+    "pm10": 17.3,
+    "no2": 15.3,
+    "so2": 21.6,
+    "co": 568.0,
+    "o3": 54.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 58
+   "us_aqi": 59
   },
   {
    "id": "waqi",
@@ -168,19 +170,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-25 15:17",
-   "pm25": 3.4,
+   "updated": "2026-12-25 20:17",
+   "pm25": 1.9,
    "pollutants": {
-    "pm25": 3.4
+    "pm25": 1.9
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 3.4,
-     "pm10": 15.8,
-     "updated": "2026-12-25 15:17",
+     "pm25": 1.9,
+     "pm10": 5.9,
+     "updated": "2026-12-25 20:17",
      "fresh": true,
      "indoor": false
     }
