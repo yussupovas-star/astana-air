@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 20:40",
+ "generated": "2026-12-25 20:59",
  "pm25": 17.1,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,8 +16,8 @@
  "aqi_name": "умеренный",
  "times_who": 1.1,
  "times_pdk": 0.5,
- "mean24": 13.4,
- "day_mean": 14.0,
+ "mean24": 14.0,
+ "day_mean": 14.3,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 14.1,
  "pollutants": {
@@ -120,9 +120,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 2.0,
-   "diff": -15.1,
-   "ratio": 0.12,
+   "pm25": 2.3,
+   "diff": -14.8,
+   "ratio": 0.13,
    "flag": true
   }
  ],
@@ -170,19 +170,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-25 20:34",
-   "pm25": 2.0,
+   "updated": "2026-12-25 20:58",
+   "pm25": 2.3,
    "pollutants": {
-    "pm25": 2.0
+    "pm25": 2.3
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 2.0,
-     "pm10": 10.0,
-     "updated": "2026-12-25 20:34",
+     "pm25": 2.3,
+     "pm10": 9.7,
+     "updated": "2026-12-25 20:58",
      "fresh": true,
      "indoor": false
     }
@@ -206,16 +206,14 @@
    "id": "kazhydromet",
    "name": "Казгидромет: бюллетень НМУ",
    "kind": "official",
-   "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
-   "ok": true,
-   "error": null,
-   "updated": "2026-12-25",
+   "url": "",
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out",
+   "updated": null,
    "pm25": null,
    "pollutants": {},
    "stations": [],
-   "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13761/file/6b2e3b01a1b8125-12-2026-rus.rar",
-   "bulletin_date": "25.12.2026"
+   "note": null
   }
  ]
 }
