@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 19:33",
+ "generated": "2026-12-26 19:52",
  "pm25": 24.2,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,8 +16,8 @@
  "aqi_name": "умеренный",
  "times_who": 1.6,
  "times_pdk": 0.7,
- "mean24": 16.6,
- "day_mean": 15.7,
+ "mean24": 17.5,
+ "day_mean": 17.1,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 15.6,
  "pollutants": {
