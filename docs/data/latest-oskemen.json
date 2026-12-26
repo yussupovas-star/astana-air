@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26 19:52",
- "pm25": 24.2,
+ "generated": "2026-12-26 20:17",
+ "pm25": 24.5,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,20 +12,20 @@
   "fg": "#1b1b1b",
   "index": 1
  },
- "aqi": 79,
+ "aqi": 80,
  "aqi_name": "умеренный",
  "times_who": 1.6,
  "times_pdk": 0.7,
- "mean24": 17.5,
- "day_mean": 17.1,
+ "mean24": 18.2,
+ "day_mean": 18.1,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 15.6,
+ "model_mean24": 15.8,
  "pollutants": {
-  "pm25": 24.2,
-  "pm10": 25.6,
-  "no2": 20.0,
-  "so2": 38.8,
-  "co": 1944.0,
+  "pm25": 24.5,
+  "pm10": 25.8,
+  "no2": 20.2,
+  "so2": 41.3,
+  "co": 2119.0,
   "o3": 69.0
  },
  "advice": [
@@ -34,12 +34,8 @@
   "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
-  "level": "high",
-  "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
-  "calm_hours": 24,
-  "stagnant_hours": 24,
-  "tmin": -21,
-  "wind_min": 0.1
+  "level": "unknown",
+  "text": "Нет прогноза погоды для оценки инверсии."
  },
  "forecast": [
   {
@@ -112,7 +108,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 24.2,
+   "pm25": 24.5,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -128,19 +124,20 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26T19:00",
-   "pm25": 24.2,
+   "updated": "2026-12-26T20:00",
+   "pm25": 24.5,
    "pollutants": {
-    "pm25": 24.2,
-    "pm10": 25.6,
-    "no2": 20.0,
-    "so2": 38.8,
-    "co": 1944.0,
+    "pm25": 24.5,
+    "pm10": 25.8,
+    "no2": 20.2,
+    "so2": 41.3,
+    "co": 2119.0,
     "o3": 69.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 62
+   "us_aqi": 62,
+   "weather_error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "id": "waqi",

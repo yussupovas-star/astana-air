@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26 19:52",
- "pm25": 8.3,
+ "generated": "2026-12-26 20:17",
+ "pm25": 10.2,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,20 +12,20 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 46,
- "aqi_name": "хороший",
- "times_who": 0.6,
- "times_pdk": 0.2,
+ "aqi": 53,
+ "aqi_name": "умеренный",
+ "times_who": 0.7,
+ "times_pdk": 0.3,
  "mean24": 11.0,
- "day_mean": 8.8,
+ "day_mean": 8.9,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 7.9,
+ "model_mean24": 7.8,
  "pollutants": {
-  "pm25": 8.3,
-  "pm10": 8.7,
-  "no2": 13.1,
-  "so2": 19.1,
-  "co": 473.0,
+  "pm25": 10.2,
+  "pm10": 10.8,
+  "no2": 13.5,
+  "so2": 20.6,
+  "co": 493.0,
   "o3": 58.0
  },
  "advice": [
@@ -110,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 8.3,
+   "pm25": 10.2,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -118,9 +118,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 4.6,
-   "diff": -3.7,
-   "ratio": 0.55,
+   "pm25": 7.7,
+   "diff": -2.5,
+   "ratio": 0.75,
    "flag": false
   }
  ],
@@ -134,19 +134,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26T19:00",
-   "pm25": 8.3,
+   "updated": "2026-12-26T20:00",
+   "pm25": 10.2,
    "pollutants": {
-    "pm25": 8.3,
-    "pm10": 8.7,
-    "no2": 13.1,
-    "so2": 19.1,
-    "co": 473.0,
+    "pm25": 10.2,
+    "pm10": 10.8,
+    "no2": 13.5,
+    "so2": 20.6,
+    "co": 493.0,
     "o3": 58.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 45
+   "us_aqi": 44
   },
   {
    "id": "waqi",
@@ -168,19 +168,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26 19:50",
-   "pm25": 4.6,
+   "updated": "2026-12-26 20:13",
+   "pm25": 7.7,
    "pollutants": {
-    "pm25": 4.6
+    "pm25": 7.7
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 4.6,
-     "pm10": 27.6,
-     "updated": "2026-12-26 19:50",
+     "pm25": 7.7,
+     "pm10": 34.6,
+     "updated": "2026-12-26 20:13",
      "fresh": true,
      "indoor": false
     }
