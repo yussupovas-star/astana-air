@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26 13:48",
- "pm25": 6.4,
+ "generated": "2026-12-26 14:03",
+ "pm25": 5.8,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 36,
+ "aqi": 32,
  "aqi_name": "хороший",
  "times_who": 0.4,
  "times_pdk": 0.2,
- "mean24": 13.7,
- "day_mean": 10.5,
+ "mean24": 13.1,
+ "day_mean": 9.8,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 10.2,
+ "model_mean24": 9.9,
  "pollutants": {
-  "pm25": 6.4,
-  "pm10": 6.8,
-  "no2": 7.9,
-  "so2": 17.2,
-  "co": 277.0,
-  "o3": 60.0
+  "pm25": 5.8,
+  "pm10": 6.2,
+  "no2": 8.4,
+  "so2": 16.8,
+  "co": 282.0,
+  "o3": 61.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -110,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 6.4,
+   "pm25": 5.8,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -119,8 +119,8 @@
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
    "pm25": 2.5,
-   "diff": -3.9,
-   "ratio": 0.39,
+   "diff": -3.3,
+   "ratio": 0.43,
    "flag": false
   }
  ],
@@ -134,19 +134,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26T13:00",
-   "pm25": 6.4,
+   "updated": "2026-12-26T14:00",
+   "pm25": 5.8,
    "pollutants": {
-    "pm25": 6.4,
-    "pm10": 6.8,
-    "no2": 7.9,
-    "so2": 17.2,
-    "co": 277.0,
-    "o3": 60.0
+    "pm25": 5.8,
+    "pm10": 6.2,
+    "no2": 8.4,
+    "so2": 16.8,
+    "co": 282.0,
+    "o3": 61.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 53
+   "us_aqi": 52
   },
   {
    "id": "waqi",
@@ -168,7 +168,7 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26 13:47",
+   "updated": "2026-12-26 13:59",
    "pm25": 2.5,
    "pollutants": {
     "pm25": 2.5
@@ -179,8 +179,8 @@
      "lat": 51.11497414122,
      "lon": 71.43156572746,
      "pm25": 2.5,
-     "pm10": 6.9,
-     "updated": "2026-12-26 13:47",
+     "pm10": 7.9,
+     "updated": "2026-12-26 13:59",
      "fresh": true,
      "indoor": false
     }
