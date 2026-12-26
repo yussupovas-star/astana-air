@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26 23:50",
- "pm25": 22.2,
+ "generated": "2026-12-27 00:06",
+ "pm25": 20.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#1b1b1b",
   "index": 1
  },
- "aqi": 75,
+ "aqi": 72,
  "aqi_name": "умеренный",
- "times_who": 1.5,
+ "times_who": 1.4,
  "times_pdk": 0.6,
- "mean24": 19.0,
- "day_mean": 19.0,
- "day_mean_basis": "по замерам за день",
- "model_mean24": 16.4,
+ "mean24": 19.2,
+ "day_mean": 20.3,
+ "day_mean_basis": "по модели",
+ "model_mean24": 16.6,
  "pollutants": {
-  "pm25": 22.2,
-  "pm10": 23.3,
-  "no2": 17.9,
-  "so2": 35.6,
-  "co": 1439.0,
-  "o3": 72.0
+  "pm25": 20.3,
+  "pm10": 21.2,
+  "no2": 16.2,
+  "so2": 31.4,
+  "co": 1281.0,
+  "o3": 73.0
  },
  "advice": [
   "Выше нормы ВОЗ, но в пределах ПДК РК.",
@@ -42,19 +42,6 @@
   "wind_min": 0.1
  },
  "forecast": [
-  {
-   "date": "2026-12-26",
-   "mean": 16.4,
-   "max": 24.5,
-   "level": {
-    "key": "yellow",
-    "name": "Умеренно",
-    "bg": "#f2c200",
-    "fg": "#1b1b1b",
-    "index": 1
-   },
-   "times_who": 1.1
-  },
   {
    "date": "2026-12-27",
    "mean": 21.2,
@@ -106,13 +93,26 @@
     "index": 0
    },
    "times_who": 0.7
+  },
+  {
+   "date": "2026-12-31",
+   "mean": 10.9,
+   "max": 13.6,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.7
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 22.2,
+   "pm25": 20.3,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -128,15 +128,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26T23:00",
-   "pm25": 22.2,
+   "updated": "2026-12-27T00:00",
+   "pm25": 20.3,
    "pollutants": {
-    "pm25": 22.2,
-    "pm10": 23.3,
-    "no2": 17.9,
-    "so2": 35.6,
-    "co": 1439.0,
-    "o3": 72.0
+    "pm25": 20.3,
+    "pm10": 21.2,
+    "no2": 16.2,
+    "so2": 31.4,
+    "co": 1281.0,
+    "o3": 73.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
