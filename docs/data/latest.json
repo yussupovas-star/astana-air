@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26 02:38",
- "pm25": 8.5,
+ "generated": "2026-12-26 07:39",
+ "pm25": 9.1,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 47,
- "aqi_name": "хороший",
+ "aqi": 51,
+ "aqi_name": "умеренный",
  "times_who": 0.6,
- "times_pdk": 0.2,
- "mean24": 14.9,
- "day_mean": 11.8,
+ "times_pdk": 0.3,
+ "mean24": 14.6,
+ "day_mean": 11.3,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 14.3,
+ "model_mean24": 11.5,
  "pollutants": {
-  "pm25": 8.5,
-  "pm10": 8.6,
-  "no2": 6.4,
-  "so2": 7.7,
-  "co": 212.0,
-  "o3": 59.0
+  "pm25": 9.1,
+  "pm10": 9.3,
+  "no2": 12.7,
+  "so2": 16.3,
+  "co": 431.0,
+  "o3": 51.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -37,13 +37,13 @@
   "calm_hours": 0,
   "stagnant_hours": 0,
   "tmin": -11,
-  "wind_min": 2.3
+  "wind_min": 2.5
  },
  "forecast": [
   {
    "date": "2026-12-26",
-   "mean": 9.0,
-   "max": 13.9,
+   "mean": 9.1,
+   "max": 14.0,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -55,7 +55,7 @@
   },
   {
    "date": "2026-12-27",
-   "mean": 5.8,
+   "mean": 5.6,
    "max": 9.6,
    "level": {
     "key": "green",
@@ -68,8 +68,8 @@
   },
   {
    "date": "2026-12-28",
-   "mean": 4.5,
-   "max": 7.5,
+   "mean": 4.9,
+   "max": 7.0,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -81,8 +81,8 @@
   },
   {
    "date": "2026-12-29",
-   "mean": 8.5,
-   "max": 13.1,
+   "mean": 11.8,
+   "max": 25.4,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -90,12 +90,12 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.6
+   "times_who": 0.8
   },
   {
    "date": "2026-12-30",
-   "mean": 5.7,
-   "max": 7.0,
+   "mean": 5.5,
+   "max": 10.4,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -110,9 +110,17 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 8.5,
+   "pm25": 9.1,
    "diff": 0.0,
    "ratio": 1.0,
+   "flag": false
+  },
+  {
+   "id": "sensor_community",
+   "name": "Sensor.Community (народные датчики)",
+   "pm25": 2.8,
+   "diff": -6.3,
+   "ratio": 0.31,
    "flag": false
   }
  ],
@@ -126,19 +134,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26T02:00",
-   "pm25": 8.5,
+   "updated": "2026-12-26T07:00",
+   "pm25": 9.1,
    "pollutants": {
-    "pm25": 8.5,
-    "pm10": 8.6,
-    "no2": 6.4,
-    "so2": 7.7,
-    "co": 212.0,
-    "o3": 59.0
+    "pm25": 9.1,
+    "pm10": 9.3,
+    "no2": 12.7,
+    "so2": 16.3,
+    "co": 431.0,
+    "o3": 51.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 60
+   "us_aqi": 55
   },
   {
    "id": "waqi",
@@ -158,13 +166,26 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": false,
-   "error": "нет активных уличных датчиков",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
-   "stations": [],
-   "note": null
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-26 07:37",
+   "pm25": 2.8,
+   "pollutants": {
+    "pm25": 2.8
+   },
+   "stations": [
+    {
+     "name": "Датчик #98310",
+     "lat": 51.11497414122,
+     "lon": 71.43156572746,
+     "pm25": 2.8,
+     "pm10": 13.5,
+     "updated": "2026-12-26 07:37",
+     "fresh": true,
+     "indoor": false
+    }
+   ],
+   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
   },
   {
    "id": "airkaz",
