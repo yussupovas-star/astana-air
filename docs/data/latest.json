@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26 14:48",
- "pm25": 5.8,
+ "generated": "2026-12-26 19:33",
+ "pm25": 8.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 32,
+ "aqi": 46,
  "aqi_name": "хороший",
- "times_who": 0.4,
+ "times_who": 0.6,
  "times_pdk": 0.2,
- "mean24": 11.5,
- "day_mean": 8.9,
+ "mean24": 11.2,
+ "day_mean": 8.8,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 9.9,
+ "model_mean24": 7.9,
  "pollutants": {
-  "pm25": 5.8,
-  "pm10": 6.2,
-  "no2": 8.4,
-  "so2": 16.8,
-  "co": 282.0,
-  "o3": 61.0
+  "pm25": 8.3,
+  "pm10": 8.7,
+  "no2": 13.1,
+  "so2": 19.1,
+  "co": 473.0,
+  "o3": 58.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -36,14 +36,14 @@
   "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
   "calm_hours": 0,
   "stagnant_hours": 0,
-  "tmin": -13,
-  "wind_min": 2.4
+  "tmin": -12,
+  "wind_min": 2.5
  },
  "forecast": [
   {
    "date": "2026-12-26",
-   "mean": 9.1,
-   "max": 14.0,
+   "mean": 7.4,
+   "max": 10.6,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -51,12 +51,12 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.6
+   "times_who": 0.5
   },
   {
    "date": "2026-12-27",
-   "mean": 5.6,
-   "max": 9.6,
+   "mean": 6.1,
+   "max": 8.2,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -68,8 +68,8 @@
   },
   {
    "date": "2026-12-28",
-   "mean": 4.9,
-   "max": 7.0,
+   "mean": 4.4,
+   "max": 6.9,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -81,8 +81,8 @@
   },
   {
    "date": "2026-12-29",
-   "mean": 11.8,
-   "max": 25.4,
+   "mean": 10.0,
+   "max": 19.7,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -90,12 +90,12 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.8
+   "times_who": 0.7
   },
   {
    "date": "2026-12-30",
-   "mean": 5.5,
-   "max": 10.4,
+   "mean": 8.2,
+   "max": 16.8,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -103,14 +103,14 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.4
+   "times_who": 0.5
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 5.8,
+   "pm25": 8.3,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -118,9 +118,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 3.5,
+   "pm25": 6.0,
    "diff": -2.3,
-   "ratio": 0.6,
+   "ratio": 0.72,
    "flag": false
   }
  ],
@@ -134,19 +134,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26T14:00",
-   "pm25": 5.8,
+   "updated": "2026-12-26T19:00",
+   "pm25": 8.3,
    "pollutants": {
-    "pm25": 5.8,
-    "pm10": 6.2,
-    "no2": 8.4,
-    "so2": 16.8,
-    "co": 282.0,
-    "o3": 61.0
+    "pm25": 8.3,
+    "pm10": 8.7,
+    "no2": 13.1,
+    "so2": 19.1,
+    "co": 473.0,
+    "o3": 58.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 52
+   "us_aqi": 45
   },
   {
    "id": "waqi",
@@ -168,19 +168,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26 14:46",
-   "pm25": 3.5,
+   "updated": "2026-12-26 19:33",
+   "pm25": 6.0,
    "pollutants": {
-    "pm25": 3.5
+    "pm25": 6.0
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 3.5,
-     "pm10": 10.6,
-     "updated": "2026-12-26 14:46",
+     "pm25": 6.0,
+     "pm10": 36.0,
+     "updated": "2026-12-26 19:33",
      "fresh": true,
      "indoor": false
     }
@@ -207,13 +207,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13761/file/6b2e3b01a1b8125-12-2026-rus.rar",
-   "bulletin_date": "25.12.2026"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13762/file/6b2f932fcd0a326-12-2026-rus.rar",
+   "bulletin_date": "26.12.2026"
   }
  ]
 }

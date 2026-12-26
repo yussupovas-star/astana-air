@@ -1,33 +1,123 @@
 {
- "generated": "2026-12-26 14:48",
- "pm25": null,
- "basis": "нет данных",
- "used": [],
+ "generated": "2026-12-26 19:33",
+ "pm25": 24.2,
+ "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
+ "used": [
+  "open_meteo"
+ ],
  "level": {
-  "key": "unknown",
-  "name": "Нет данных",
-  "bg": "#8a8f98",
-  "fg": "#ffffff",
-  "index": -1
+  "key": "yellow",
+  "name": "Умеренно",
+  "bg": "#f2c200",
+  "fg": "#1b1b1b",
+  "index": 1
  },
- "aqi": null,
- "aqi_name": "—",
- "times_who": null,
- "times_pdk": null,
- "mean24": 15.2,
- "day_mean": 13.5,
+ "aqi": 79,
+ "aqi_name": "умеренный",
+ "times_who": 1.6,
+ "times_pdk": 0.7,
+ "mean24": 16.6,
+ "day_mean": 15.7,
  "day_mean_basis": "по замерам за день",
- "model_mean24": null,
- "pollutants": {},
+ "model_mean24": 15.6,
+ "pollutants": {
+  "pm25": 24.2,
+  "pm10": 25.6,
+  "no2": 20.0,
+  "so2": 38.8,
+  "co": 1944.0,
+  "o3": 69.0
+ },
  "advice": [
-  "Нет данных — ориентируйтесь на aqicn.org."
+  "Выше нормы ВОЗ, но в пределах ПДК РК.",
+  "Астматикам и детям — без долгих нагрузок на улице.",
+  "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
-  "level": "unknown",
-  "text": "Нет прогноза погоды для оценки инверсии."
+  "level": "high",
+  "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
+  "calm_hours": 24,
+  "stagnant_hours": 24,
+  "tmin": -21,
+  "wind_min": 0.1
  },
- "forecast": [],
- "discrepancies": [],
+ "forecast": [
+  {
+   "date": "2026-12-26",
+   "mean": 16.4,
+   "max": 24.5,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.1
+  },
+  {
+   "date": "2026-12-27",
+   "mean": 21.2,
+   "max": 29.5,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.4
+  },
+  {
+   "date": "2026-12-28",
+   "mean": 12.0,
+   "max": 21.6,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.8
+  },
+  {
+   "date": "2026-12-29",
+   "mean": 11.5,
+   "max": 22.1,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.8
+  },
+  {
+   "date": "2026-12-30",
+   "mean": 10.6,
+   "max": 17.8,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.7
+  }
+ ],
+ "discrepancies": [
+  {
+   "id": "open_meteo",
+   "name": "Open-Meteo (модель CAMS)",
+   "pm25": 24.2,
+   "diff": 0.0,
+   "ratio": 1.0,
+   "flag": false
+  }
+ ],
  "model_bias": null,
  "city": "Усть-Каменогорск",
  "sources": [
@@ -35,14 +125,22 @@
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
    "kind": "model",
-   "url": "",
-   "ok": false,
-   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
+   "url": "https://open-meteo.com/en/docs/air-quality-api",
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-26T19:00",
+   "pm25": 24.2,
+   "pollutants": {
+    "pm25": 24.2,
+    "pm10": 25.6,
+    "no2": 20.0,
+    "so2": 38.8,
+    "co": 1944.0,
+    "o3": 69.0
+   },
    "stations": [],
-   "note": null
+   "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
+   "us_aqi": 62
   },
   {
    "id": "waqi",
@@ -90,13 +188,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13761/file/6b2e3b01a1b8125-12-2026-rus.rar",
-   "bulletin_date": "25.12.2026"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13762/file/6b2f932fcd0a326-12-2026-rus.rar",
+   "bulletin_date": "26.12.2026"
   }
  ]
 }
