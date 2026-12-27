@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 20:16",
+ "generated": "2026-12-27 20:40",
  "pm25": 6.7,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,7 +16,7 @@
  "aqi_name": "хороший",
  "times_who": 0.4,
  "times_pdk": 0.2,
- "mean24": 7.1,
+ "mean24": 6.9,
  "day_mean": 6.3,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 8.9,
@@ -114,6 +114,14 @@
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
+  },
+  {
+   "id": "sensor_community",
+   "name": "Sensor.Community (народные датчики)",
+   "pm25": 0.8,
+   "diff": -5.9,
+   "ratio": 0.12,
+   "flag": false
   }
  ],
  "model_bias": null,
@@ -158,13 +166,26 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": false,
-   "error": "нет активных уличных датчиков",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
-   "stations": [],
-   "note": null
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-27 20:39",
+   "pm25": 0.8,
+   "pollutants": {
+    "pm25": 0.8
+   },
+   "stations": [
+    {
+     "name": "Датчик #98310",
+     "lat": 51.11497414122,
+     "lon": 71.43156572746,
+     "pm25": 0.8,
+     "pm10": 2.4,
+     "updated": "2026-12-27 20:39",
+     "fresh": true,
+     "indoor": false
+    }
+   ],
+   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
   },
   {
    "id": "airkaz",
@@ -183,14 +204,16 @@
    "id": "kazhydromet",
    "name": "Казгидромет: бюллетень НМУ",
    "kind": "official",
-   "url": "",
-   "ok": false,
-   "error": "TimeoutError: The read operation timed out",
-   "updated": null,
+   "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-27",
    "pm25": null,
    "pollutants": {},
    "stations": [],
-   "note": null
+   "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13763/file/6b30dbe5eee7627-12-2026-rus.rar",
+   "bulletin_date": "27.12.2026"
   }
  ]
 }
