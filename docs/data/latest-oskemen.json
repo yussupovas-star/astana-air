@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 00:08",
+ "generated": "2026-12-28 00:11",
  "pm25": 20.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,7 +16,7 @@
  "aqi_name": "умеренный",
  "times_who": 1.4,
  "times_pdk": 0.6,
- "mean24": 22.7,
+ "mean24": 22.5,
  "day_mean": 20.3,
  "day_mean_basis": "по модели",
  "model_mean24": 22.2,
@@ -172,9 +172,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/oskemen.php",
+   "url": "",
    "ok": false,
-   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},

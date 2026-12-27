@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 00:08",
+ "generated": "2026-12-28 00:11",
  "pm25": 4.8,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,7 +16,7 @@
  "aqi_name": "хороший",
  "times_who": 0.3,
  "times_pdk": 0.1,
- "mean24": 6.0,
+ "mean24": 5.9,
  "day_mean": 4.8,
  "day_mean_basis": "по модели",
  "model_mean24": 7.4,
@@ -191,9 +191,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/astana.php",
+   "url": "",
    "ok": false,
-   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
