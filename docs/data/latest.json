@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-27 23:52",
- "pm25": 6.0,
+ "generated": "2026-12-28 00:08",
+ "pm25": 4.8,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,20 +12,20 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 33,
+ "aqi": 27,
  "aqi_name": "хороший",
- "times_who": 0.4,
- "times_pdk": 0.2,
- "mean24": 6.3,
- "day_mean": 6.3,
- "day_mean_basis": "по замерам за день",
- "model_mean24": 7.8,
+ "times_who": 0.3,
+ "times_pdk": 0.1,
+ "mean24": 6.0,
+ "day_mean": 4.8,
+ "day_mean_basis": "по модели",
+ "model_mean24": 7.4,
  "pollutants": {
-  "pm25": 6.0,
-  "pm10": 6.1,
-  "no2": 7.3,
-  "so2": 11.8,
-  "co": 220.0,
+  "pm25": 4.8,
+  "pm10": 5.0,
+  "no2": 6.6,
+  "so2": 9.9,
+  "co": 200.0,
   "o3": 77.0
  },
  "advice": [
@@ -37,22 +37,9 @@
   "calm_hours": 0,
   "stagnant_hours": 0,
   "tmin": -11,
-  "wind_min": 3.2
+  "wind_min": 3.0
  },
  "forecast": [
-  {
-   "date": "2026-12-27",
-   "mean": 7.8,
-   "max": 13.4,
-   "level": {
-    "key": "green",
-    "name": "Чисто",
-    "bg": "#1f9d55",
-    "fg": "#ffffff",
-    "index": 0
-   },
-   "times_who": 0.5
-  },
   {
    "date": "2026-12-28",
    "mean": 4.1,
@@ -104,13 +91,26 @@
     "index": 0
    },
    "times_who": 0.4
+  },
+  {
+   "date": "2027-01-01",
+   "mean": 6.7,
+   "max": 7.7,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.4
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 6.0,
+   "pm25": 4.8,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -119,8 +119,8 @@
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
    "pm25": 0.4,
-   "diff": -5.6,
-   "ratio": 0.07,
+   "diff": -4.4,
+   "ratio": 0.08,
    "flag": false
   }
  ],
@@ -134,19 +134,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-27T23:00",
-   "pm25": 6.0,
+   "updated": "2026-12-28T00:00",
+   "pm25": 4.8,
    "pollutants": {
-    "pm25": 6.0,
-    "pm10": 6.1,
-    "no2": 7.3,
-    "so2": 11.8,
-    "co": 220.0,
+    "pm25": 4.8,
+    "pm10": 5.0,
+    "no2": 6.6,
+    "so2": 9.9,
+    "co": 200.0,
     "o3": 77.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 45
+   "us_aqi": 43
   },
   {
    "id": "waqi",
@@ -168,7 +168,7 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-27 23:48",
+   "updated": "2026-12-28 00:06",
    "pm25": 0.4,
    "pollutants": {
     "pm25": 0.4
@@ -179,8 +179,8 @@
      "lat": 51.11497414122,
      "lon": 71.43156572746,
      "pm25": 0.4,
-     "pm10": 0.9,
-     "updated": "2026-12-27 23:48",
+     "pm10": 1.4,
+     "updated": "2026-12-28 00:06",
      "fresh": true,
      "indoor": false
     }
