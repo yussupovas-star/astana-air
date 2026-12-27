@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-27 19:57",
- "pm25": 5.3,
+ "generated": "2026-12-27 20:16",
+ "pm25": 6.7,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 29,
+ "aqi": 37,
  "aqi_name": "хороший",
  "times_who": 0.4,
  "times_pdk": 0.2,
- "mean24": 7.2,
- "day_mean": 6.2,
+ "mean24": 7.1,
+ "day_mean": 6.3,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 9.2,
+ "model_mean24": 8.9,
  "pollutants": {
-  "pm25": 5.3,
-  "pm10": 5.5,
-  "no2": 9.6,
+  "pm25": 6.7,
+  "pm10": 6.8,
+  "no2": 9.0,
   "so2": 14.7,
-  "co": 326.0,
-  "o3": 75.0
+  "co": 318.0,
+  "o3": 76.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -37,7 +37,7 @@
   "calm_hours": 0,
   "stagnant_hours": 0,
   "tmin": -11,
-  "wind_min": 3.2
+  "wind_min": 3.4
  },
  "forecast": [
   {
@@ -110,17 +110,9 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 5.3,
+   "pm25": 6.7,
    "diff": 0.0,
    "ratio": 1.0,
-   "flag": false
-  },
-  {
-   "id": "sensor_community",
-   "name": "Sensor.Community (народные датчики)",
-   "pm25": 0.9,
-   "diff": -4.4,
-   "ratio": 0.17,
    "flag": false
   }
  ],
@@ -134,19 +126,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-27T19:00",
-   "pm25": 5.3,
+   "updated": "2026-12-27T20:00",
+   "pm25": 6.7,
    "pollutants": {
-    "pm25": 5.3,
-    "pm10": 5.5,
-    "no2": 9.6,
+    "pm25": 6.7,
+    "pm10": 6.8,
+    "no2": 9.0,
     "so2": 14.7,
-    "co": 326.0,
-    "o3": 75.0
+    "co": 318.0,
+    "o3": 76.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 51
+   "us_aqi": 50
   },
   {
    "id": "waqi",
@@ -166,34 +158,21 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": true,
-   "error": null,
-   "updated": "2026-12-27 19:53",
-   "pm25": 0.9,
-   "pollutants": {
-    "pm25": 0.9
-   },
-   "stations": [
-    {
-     "name": "Датчик #98310",
-     "lat": 51.11497414122,
-     "lon": 71.43156572746,
-     "pm25": 0.9,
-     "pm10": 2.6,
-     "updated": "2026-12-27 19:53",
-     "fresh": true,
-     "indoor": false
-    }
-   ],
-   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
+   "ok": false,
+   "error": "нет активных уличных датчиков",
+   "updated": null,
+   "pm25": null,
+   "pollutants": {},
+   "stations": [],
+   "note": null
   },
   {
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/astana.php",
+   "url": "",
    "ok": false,
-   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
@@ -204,16 +183,14 @@
    "id": "kazhydromet",
    "name": "Казгидромет: бюллетень НМУ",
    "kind": "official",
-   "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
-   "ok": true,
-   "error": null,
-   "updated": "2026-12-27",
+   "url": "",
+   "ok": false,
+   "error": "TimeoutError: The read operation timed out",
+   "updated": null,
    "pm25": null,
    "pollutants": {},
    "stations": [],
-   "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13763/file/6b30dbe5eee7627-12-2026-rus.rar",
-   "bulletin_date": "27.12.2026"
+   "note": null
   }
  ]
 }
