@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-27 20:40",
- "pm25": 27.9,
+ "generated": "2026-12-27 23:37",
+ "pm25": 22.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#1b1b1b",
   "index": 1
  },
- "aqi": 86,
+ "aqi": 76,
  "aqi_name": "умеренный",
- "times_who": 1.9,
- "times_pdk": 0.8,
+ "times_who": 1.5,
+ "times_pdk": 0.6,
  "mean24": 22.7,
- "day_mean": 22.8,
+ "day_mean": 22.7,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 22.1,
+ "model_mean24": 22.2,
  "pollutants": {
-  "pm25": 27.9,
-  "pm10": 29.9,
-  "no2": 20.7,
-  "so2": 40.0,
-  "co": 1088.0,
-  "o3": 71.0
+  "pm25": 22.3,
+  "pm10": 23.9,
+  "no2": 16.9,
+  "so2": 29.3,
+  "co": 781.0,
+  "o3": 75.0
  },
  "advice": [
   "Выше нормы ВОЗ, но в пределах ПДК РК.",
@@ -34,12 +34,12 @@
   "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
-  "level": "high",
-  "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
-  "calm_hours": 6,
-  "stagnant_hours": 6,
-  "tmin": -18,
-  "wind_min": 1.4
+  "level": "low",
+  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
+  "calm_hours": 3,
+  "stagnant_hours": 3,
+  "tmin": -16,
+  "wind_min": 1.6
  },
  "forecast": [
   {
@@ -112,7 +112,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 27.9,
+   "pm25": 22.3,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -128,19 +128,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-27T20:00",
-   "pm25": 27.9,
+   "updated": "2026-12-27T23:00",
+   "pm25": 22.3,
    "pollutants": {
-    "pm25": 27.9,
-    "pm10": 29.9,
-    "no2": 20.7,
-    "so2": 40.0,
-    "co": 1088.0,
-    "o3": 71.0
+    "pm25": 22.3,
+    "pm10": 23.9,
+    "no2": 16.9,
+    "so2": 29.3,
+    "co": 781.0,
+    "o3": 75.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 74
+   "us_aqi": 75
   },
   {
    "id": "waqi",
@@ -172,9 +172,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/oskemen.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
