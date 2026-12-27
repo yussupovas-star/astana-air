@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-27 14:26",
- "pm25": 5.1,
+ "generated": "2026-12-27 15:08",
+ "pm25": 5.4,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,20 +12,20 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 28,
+ "aqi": 30,
  "aqi_name": "хороший",
- "times_who": 0.3,
- "times_pdk": 0.1,
- "mean24": 7.7,
- "day_mean": 6.7,
+ "times_who": 0.4,
+ "times_pdk": 0.2,
+ "mean24": 7.6,
+ "day_mean": 6.5,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 9.4,
+ "model_mean24": 9.6,
  "pollutants": {
-  "pm25": 5.1,
-  "pm10": 5.3,
-  "no2": 8.1,
-  "so2": 15.1,
-  "co": 245.0,
+  "pm25": 5.4,
+  "pm10": 5.5,
+  "no2": 9.2,
+  "so2": 14.2,
+  "co": 264.0,
   "o3": 75.0
  },
  "advice": [
@@ -42,7 +42,7 @@
  "forecast": [
   {
    "date": "2026-12-27",
-   "mean": 7.4,
+   "mean": 7.8,
    "max": 13.4,
    "level": {
     "key": "green",
@@ -55,8 +55,8 @@
   },
   {
    "date": "2026-12-28",
-   "mean": 4.6,
-   "max": 8.1,
+   "mean": 4.1,
+   "max": 7.3,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -68,21 +68,8 @@
   },
   {
    "date": "2026-12-29",
-   "mean": 9.0,
-   "max": 17.9,
-   "level": {
-    "key": "green",
-    "name": "Чисто",
-    "bg": "#1f9d55",
-    "fg": "#ffffff",
-    "index": 0
-   },
-   "times_who": 0.6
-  },
-  {
-   "date": "2026-12-30",
-   "mean": 5.3,
-   "max": 10.7,
+   "mean": 5.4,
+   "max": 11.5,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -93,9 +80,9 @@
    "times_who": 0.4
   },
   {
-   "date": "2026-12-31",
-   "mean": 7.3,
-   "max": 11.0,
+   "date": "2026-12-30",
+   "mean": 4.0,
+   "max": 6.4,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -103,14 +90,27 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.5
+   "times_who": 0.3
+  },
+  {
+   "date": "2026-12-31",
+   "mean": 6.6,
+   "max": 9.8,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.4
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 5.1,
+   "pm25": 5.4,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -118,9 +118,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 2.1,
-   "diff": -3.0,
-   "ratio": 0.41,
+   "pm25": 1.5,
+   "diff": -3.9,
+   "ratio": 0.28,
    "flag": false
   }
  ],
@@ -134,14 +134,14 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-27T14:00",
-   "pm25": 5.1,
+   "updated": "2026-12-27T15:00",
+   "pm25": 5.4,
    "pollutants": {
-    "pm25": 5.1,
-    "pm10": 5.3,
-    "no2": 8.1,
-    "so2": 15.1,
-    "co": 245.0,
+    "pm25": 5.4,
+    "pm10": 5.5,
+    "no2": 9.2,
+    "so2": 14.2,
+    "co": 264.0,
     "o3": 75.0
    },
    "stations": [],
@@ -168,19 +168,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-27 14:21",
-   "pm25": 2.1,
+   "updated": "2026-12-27 15:06",
+   "pm25": 1.5,
    "pollutants": {
-    "pm25": 2.1
+    "pm25": 1.5
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 2.1,
-     "pm10": 5.3,
-     "updated": "2026-12-27 14:21",
+     "pm25": 1.5,
+     "pm10": 2.9,
+     "updated": "2026-12-27 15:06",
      "fresh": true,
      "indoor": false
     }
@@ -207,13 +207,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2026-12-26",
+   "updated": "2026-12-27",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13762/file/6b2f932fcd0a326-12-2026-rus.rar",
-   "bulletin_date": "26.12.2026"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13763/file/6b30dbe5eee7627-12-2026-rus.rar",
+   "bulletin_date": "27.12.2026"
   }
  ]
 }
