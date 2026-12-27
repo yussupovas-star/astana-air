@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 19:01",
+ "generated": "2026-12-27 19:57",
  "pm25": 5.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,8 +16,8 @@
  "aqi_name": "хороший",
  "times_who": 0.4,
  "times_pdk": 0.2,
- "mean24": 7.5,
- "day_mean": 6.3,
+ "mean24": 7.2,
+ "day_mean": 6.2,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 9.2,
  "pollutants": {
@@ -118,9 +118,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 0.8,
-   "diff": -4.5,
-   "ratio": 0.15,
+   "pm25": 0.9,
+   "diff": -4.4,
+   "ratio": 0.17,
    "flag": false
   }
  ],
@@ -168,19 +168,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-27 19:00",
-   "pm25": 0.8,
+   "updated": "2026-12-27 19:53",
+   "pm25": 0.9,
    "pollutants": {
-    "pm25": 0.8
+    "pm25": 0.9
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 0.8,
-     "pm10": 1.7,
-     "updated": "2026-12-27 19:00",
+     "pm25": 0.9,
+     "pm10": 2.6,
+     "updated": "2026-12-27 19:53",
      "fresh": true,
      "indoor": false
     }
@@ -191,9 +191,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/astana.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
