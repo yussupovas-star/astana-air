@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 23:37",
+ "generated": "2026-12-27 23:52",
  "pm25": 22.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -34,12 +34,8 @@
   "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
-  "level": "low",
-  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
-  "calm_hours": 3,
-  "stagnant_hours": 3,
-  "tmin": -16,
-  "wind_min": 1.6
+  "level": "unknown",
+  "text": "Нет прогноза погоды для оценки инверсии."
  },
  "forecast": [
   {
@@ -140,7 +136,8 @@
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 75
+   "us_aqi": 75,
+   "weather_error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
    "id": "waqi",

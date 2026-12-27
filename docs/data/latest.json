@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 23:37",
+ "generated": "2026-12-27 23:52",
  "pm25": 6.0,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,7 +16,7 @@
  "aqi_name": "хороший",
  "times_who": 0.4,
  "times_pdk": 0.2,
- "mean24": 6.5,
+ "mean24": 6.3,
  "day_mean": 6.3,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 7.8,
@@ -114,6 +114,14 @@
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
+  },
+  {
+   "id": "sensor_community",
+   "name": "Sensor.Community (народные датчики)",
+   "pm25": 0.4,
+   "diff": -5.6,
+   "ratio": 0.07,
+   "flag": false
   }
  ],
  "model_bias": null,
@@ -158,13 +166,26 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": false,
-   "error": "нет активных уличных датчиков",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
-   "stations": [],
-   "note": null
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-27 23:48",
+   "pm25": 0.4,
+   "pollutants": {
+    "pm25": 0.4
+   },
+   "stations": [
+    {
+     "name": "Датчик #98310",
+     "lat": 51.11497414122,
+     "lon": 71.43156572746,
+     "pm25": 0.4,
+     "pm10": 0.9,
+     "updated": "2026-12-27 23:48",
+     "fresh": true,
+     "indoor": false
+    }
+   ],
+   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
   },
   {
    "id": "airkaz",
