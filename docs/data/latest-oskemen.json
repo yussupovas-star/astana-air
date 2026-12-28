@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 15:22",
+ "generated": "2026-12-28 16:15",
  "pm25": null,
  "basis": "нет данных",
  "used": [],
@@ -90,13 +90,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13763/file/6b30dbe5eee7627-12-2026-rus.rar",
-   "bulletin_date": "27.12.2026"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13771/file/6b323d0ea1e9528-12-2026-rus.rar",
+   "bulletin_date": "28.12.2026"
   }
  ]
 }

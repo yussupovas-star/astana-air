@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28 15:22",
- "pm25": 4.0,
+ "generated": "2026-12-28 16:15",
+ "pm25": 4.9,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 22,
+ "aqi": 27,
  "aqi_name": "хороший",
  "times_who": 0.3,
  "times_pdk": 0.1,
  "mean24": 4.8,
- "day_mean": 3.6,
+ "day_mean": 3.8,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 5.4,
+ "model_mean24": 5.3,
  "pollutants": {
-  "pm25": 4.0,
-  "pm10": 4.2,
-  "no2": 6.4,
-  "so2": 11.1,
-  "co": 249.0,
-  "o3": 72.0
+  "pm25": 4.9,
+  "pm10": 5.1,
+  "no2": 7.7,
+  "so2": 11.4,
+  "co": 270.0,
+  "o3": 71.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -110,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 4.0,
+   "pm25": 4.9,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -119,8 +119,8 @@
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
    "pm25": 1.9,
-   "diff": -2.1,
-   "ratio": 0.47,
+   "diff": -3.0,
+   "ratio": 0.39,
    "flag": false
   }
  ],
@@ -134,15 +134,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-28T15:00",
-   "pm25": 4.0,
+   "updated": "2026-12-28T16:00",
+   "pm25": 4.9,
    "pollutants": {
-    "pm25": 4.0,
-    "pm10": 4.2,
-    "no2": 6.4,
-    "so2": 11.1,
-    "co": 249.0,
-    "o3": 72.0
+    "pm25": 4.9,
+    "pm10": 5.1,
+    "no2": 7.7,
+    "so2": 11.4,
+    "co": 270.0,
+    "o3": 71.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -168,7 +168,7 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2026-12-28 15:19",
+   "updated": "2026-12-28 16:11",
    "pm25": 1.9,
    "pollutants": {
     "pm25": 1.9
@@ -179,8 +179,8 @@
      "lat": 51.11497414122,
      "lon": 71.43156572746,
      "pm25": 1.9,
-     "pm10": 6.7,
-     "updated": "2026-12-28 15:19",
+     "pm10": 7.0,
+     "updated": "2026-12-28 16:11",
      "fresh": true,
      "indoor": false
     }
@@ -207,13 +207,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13763/file/6b30dbe5eee7627-12-2026-rus.rar",
-   "bulletin_date": "27.12.2026"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13771/file/6b323d0ea1e9528-12-2026-rus.rar",
+   "bulletin_date": "28.12.2026"
   }
  ]
 }
