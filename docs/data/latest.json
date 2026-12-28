@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28 00:11",
- "pm25": 4.8,
+ "generated": "2026-12-28 05:19",
+ "pm25": 1.5,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 27,
+ "aqi": 8,
  "aqi_name": "хороший",
- "times_who": 0.3,
- "times_pdk": 0.1,
- "mean24": 5.9,
- "day_mean": 4.8,
- "day_mean_basis": "по модели",
- "model_mean24": 7.4,
+ "times_who": 0.1,
+ "times_pdk": 0.0,
+ "mean24": 5.4,
+ "day_mean": 3.7,
+ "day_mean_basis": "по замерам за день",
+ "model_mean24": 7.3,
  "pollutants": {
-  "pm25": 4.8,
-  "pm10": 5.0,
-  "no2": 6.6,
-  "so2": 9.9,
-  "co": 200.0,
-  "o3": 77.0
+  "pm25": 1.5,
+  "pm10": 1.5,
+  "no2": 2.8,
+  "so2": 4.6,
+  "co": 178.0,
+  "o3": 85.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -37,13 +37,13 @@
   "calm_hours": 0,
   "stagnant_hours": 0,
   "tmin": -11,
-  "wind_min": 3.0
+  "wind_min": 2.7
  },
  "forecast": [
   {
    "date": "2026-12-28",
-   "mean": 4.1,
-   "max": 7.3,
+   "mean": 4.2,
+   "max": 7.7,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -55,8 +55,8 @@
   },
   {
    "date": "2026-12-29",
-   "mean": 5.4,
-   "max": 11.5,
+   "mean": 5.2,
+   "max": 10.0,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -64,12 +64,12 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.4
+   "times_who": 0.3
   },
   {
    "date": "2026-12-30",
-   "mean": 4.0,
-   "max": 6.4,
+   "mean": 4.5,
+   "max": 9.5,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -81,8 +81,8 @@
   },
   {
    "date": "2026-12-31",
-   "mean": 6.6,
-   "max": 9.8,
+   "mean": 6.5,
+   "max": 10.6,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -94,8 +94,8 @@
   },
   {
    "date": "2027-01-01",
-   "mean": 6.7,
-   "max": 7.7,
+   "mean": 9.0,
+   "max": 13.6,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -103,24 +103,16 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.4
+   "times_who": 0.6
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 4.8,
+   "pm25": 1.5,
    "diff": 0.0,
    "ratio": 1.0,
-   "flag": false
-  },
-  {
-   "id": "sensor_community",
-   "name": "Sensor.Community (народные датчики)",
-   "pm25": 0.4,
-   "diff": -4.4,
-   "ratio": 0.08,
    "flag": false
   }
  ],
@@ -134,19 +126,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-28T00:00",
-   "pm25": 4.8,
+   "updated": "2026-12-28T05:00",
+   "pm25": 1.5,
    "pollutants": {
-    "pm25": 4.8,
-    "pm10": 5.0,
-    "no2": 6.6,
-    "so2": 9.9,
-    "co": 200.0,
-    "o3": 77.0
+    "pm25": 1.5,
+    "pm10": 1.5,
+    "no2": 2.8,
+    "so2": 4.6,
+    "co": 178.0,
+    "o3": 85.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 43
+   "us_aqi": 42
   },
   {
    "id": "waqi",
@@ -166,34 +158,21 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": true,
-   "error": null,
-   "updated": "2026-12-28 00:06",
-   "pm25": 0.4,
-   "pollutants": {
-    "pm25": 0.4
-   },
-   "stations": [
-    {
-     "name": "Датчик #98310",
-     "lat": 51.11497414122,
-     "lon": 71.43156572746,
-     "pm25": 0.4,
-     "pm10": 1.4,
-     "updated": "2026-12-28 00:06",
-     "fresh": true,
-     "indoor": false
-    }
-   ],
-   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
+   "ok": false,
+   "error": "нет активных уличных датчиков",
+   "updated": null,
+   "pm25": null,
+   "pollutants": {},
+   "stations": [],
+   "note": null
   },
   {
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/astana.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
