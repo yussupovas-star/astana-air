@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28 05:19",
- "pm25": 12.0,
+ "generated": "2026-12-28 12:28",
+ "pm25": 11.2,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,20 +12,20 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 56,
+ "aqi": 55,
  "aqi_name": "умеренный",
- "times_who": 0.8,
+ "times_who": 0.7,
  "times_pdk": 0.3,
- "mean24": 22.6,
- "day_mean": 17.5,
+ "mean24": 21.6,
+ "day_mean": 15.9,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 21.8,
+ "model_mean24": 19.5,
  "pollutants": {
-  "pm25": 12.0,
-  "pm10": 13.6,
-  "no2": 5.8,
-  "so2": 7.3,
-  "co": 302.0,
+  "pm25": 11.2,
+  "pm10": 13.0,
+  "no2": 5.5,
+  "so2": 7.2,
+  "co": 381.0,
   "o3": 83.0
  },
  "advice": [
@@ -34,10 +34,10 @@
  "smog": {
   "level": "low",
   "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
-  "calm_hours": 2,
-  "stagnant_hours": 2,
+  "calm_hours": 4,
+  "stagnant_hours": 4,
   "tmin": -12,
-  "wind_min": 1.6
+  "wind_min": 0.2
  },
  "forecast": [
   {
@@ -110,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 12.0,
+   "pm25": 11.2,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -126,19 +126,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-28T05:00",
-   "pm25": 12.0,
+   "updated": "2026-12-28T12:00",
+   "pm25": 11.2,
    "pollutants": {
-    "pm25": 12.0,
-    "pm10": 13.6,
-    "no2": 5.8,
-    "so2": 7.3,
-    "co": 302.0,
+    "pm25": 11.2,
+    "pm10": 13.0,
+    "no2": 5.5,
+    "so2": 7.2,
+    "co": 381.0,
     "o3": 83.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 74
+   "us_aqi": 71
   },
   {
    "id": "waqi",
@@ -170,9 +170,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/oskemen.php",
+   "url": "",
    "ok": false,
-   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
