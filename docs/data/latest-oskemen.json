@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 23:19",
+ "generated": "2026-12-28 23:56",
  "pm25": 12.0,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,8 +16,8 @@
  "aqi_name": "умеренный",
  "times_who": 0.8,
  "times_pdk": 0.3,
- "mean24": 17.2,
- "day_mean": 15.2,
+ "mean24": 14.6,
+ "day_mean": 14.6,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 13.1,
  "pollutants": {
@@ -34,9 +34,9 @@
  "smog": {
   "level": "high",
   "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
-  "calm_hours": 15,
-  "stagnant_hours": 15,
-  "tmin": -17,
+  "calm_hours": 13,
+  "stagnant_hours": 13,
+  "tmin": -18,
   "wind_min": 0.1
  },
  "forecast": [
@@ -170,9 +170,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/oskemen.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
