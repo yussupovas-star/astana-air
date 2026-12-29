@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 02:33",
+ "generated": "2026-12-30 02:37",
  "pm25": 2.6,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,7 +16,7 @@
  "aqi_name": "хороший",
  "times_who": 0.2,
  "times_pdk": 0.1,
- "mean24": 5.5,
+ "mean24": 5.3,
  "day_mean": 2.5,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 5.6,
@@ -114,6 +114,14 @@
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
+  },
+  {
+   "id": "sensor_community",
+   "name": "Sensor.Community (народные датчики)",
+   "pm25": 5.2,
+   "diff": 2.6,
+   "ratio": 2.0,
+   "flag": false
   }
  ],
  "model_bias": null,
@@ -157,22 +165,35 @@
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
-   "url": "",
-   "ok": false,
-   "error": "не ответил за 90 с",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
-   "stations": [],
-   "note": null
+   "url": "https://maps.sensor.community/#11/51.13/71.43",
+   "ok": true,
+   "error": null,
+   "updated": "2026-12-30 02:35",
+   "pm25": 5.2,
+   "pollutants": {
+    "pm25": 5.2
+   },
+   "stations": [
+    {
+     "name": "Датчик #98310",
+     "lat": 51.11497414122,
+     "lon": 71.43156572746,
+     "pm25": 5.2,
+     "pm10": 22.8,
+     "updated": "2026-12-30 02:35",
+     "fresh": true,
+     "indoor": false
+    }
+   ],
+   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
   },
   {
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/astana.php",
+   "url": "",
    "ok": false,
-   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
