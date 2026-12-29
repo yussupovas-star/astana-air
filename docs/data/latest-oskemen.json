@@ -1,45 +1,43 @@
 {
- "generated": "2026-12-29 08:16",
- "pm25": 17.8,
+ "generated": "2026-12-29 14:45",
+ "pm25": 11.9,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
  ],
  "level": {
-  "key": "yellow",
-  "name": "Умеренно",
-  "bg": "#f2c200",
-  "fg": "#1b1b1b",
-  "index": 1
+  "key": "green",
+  "name": "Чисто",
+  "bg": "#1f9d55",
+  "fg": "#ffffff",
+  "index": 0
  },
- "aqi": 67,
+ "aqi": 56,
  "aqi_name": "умеренный",
- "times_who": 1.2,
- "times_pdk": 0.5,
+ "times_who": 0.8,
+ "times_pdk": 0.3,
  "mean24": 11.9,
  "day_mean": 11.9,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 11.5,
+ "model_mean24": 12.3,
  "pollutants": {
-  "pm25": 17.8,
-  "pm10": 20.3,
-  "no2": 9.0,
-  "so2": 21.6,
-  "co": 810.0,
-  "o3": 73.0
+  "pm25": 11.9,
+  "pm10": 14.1,
+  "no2": 6.1,
+  "so2": 15.6,
+  "co": 571.0,
+  "o3": 87.0
  },
  "advice": [
-  "Выше нормы ВОЗ, но в пределах ПДК РК.",
-  "Астматикам и детям — без долгих нагрузок на улице.",
-  "Проветривать коротко, по 5–10 минут."
+  "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
   "level": "high",
   "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
-  "calm_hours": 21,
-  "stagnant_hours": 21,
-  "tmin": -18,
-  "wind_min": 0.1
+  "calm_hours": 24,
+  "stagnant_hours": 24,
+  "tmin": -17,
+  "wind_min": 0.0
  },
  "forecast": [
   {
@@ -112,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 17.8,
+   "pm25": 11.9,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -128,19 +126,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-29T08:00",
-   "pm25": 17.8,
+   "updated": "2026-12-29T14:00",
+   "pm25": 11.9,
    "pollutants": {
-    "pm25": 17.8,
-    "pm10": 20.3,
-    "no2": 9.0,
-    "so2": 21.6,
-    "co": 810.0,
-    "o3": 73.0
+    "pm25": 11.9,
+    "pm10": 14.1,
+    "no2": 6.1,
+    "so2": 15.6,
+    "co": 571.0,
+    "o3": 87.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 54
+   "us_aqi": 56
   },
   {
    "id": "waqi",
@@ -188,13 +186,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2026-12-28",
+   "updated": "2026-12-29",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13771/file/6b323d0ea1e9528-12-2026-rus.rar",
-   "bulletin_date": "28.12.2026"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13784/file/6b337741a4cab29-12-2026-rus.rar",
+   "bulletin_date": "29.12.2026"
   }
  ]
 }
