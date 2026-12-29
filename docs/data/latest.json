@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29 18:08",
- "pm25": 6.9,
+ "generated": "2026-12-29 21:05",
+ "pm25": 7.9,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 38,
+ "aqi": 44,
  "aqi_name": "хороший",
  "times_who": 0.5,
  "times_pdk": 0.2,
- "mean24": 6.2,
- "day_mean": 5.8,
+ "mean24": 6.3,
+ "day_mean": 6.0,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 7.0,
+ "model_mean24": 6.7,
  "pollutants": {
-  "pm25": 6.9,
-  "pm10": 7.0,
-  "no2": 9.0,
-  "so2": 13.9,
-  "co": 760.0,
-  "o3": 67.0
+  "pm25": 7.9,
+  "pm10": 8.1,
+  "no2": 8.4,
+  "so2": 14.6,
+  "co": 736.0,
+  "o3": 66.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -34,10 +34,10 @@
  "smog": {
   "level": "low",
   "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
-  "calm_hours": 0,
-  "stagnant_hours": 0,
+  "calm_hours": 5,
+  "stagnant_hours": 4,
   "tmin": -12,
-  "wind_min": 2.1
+  "wind_min": 1.1
  },
  "forecast": [
   {
@@ -110,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 6.9,
+   "pm25": 7.9,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -126,19 +126,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-29T18:00",
-   "pm25": 6.9,
+   "updated": "2026-12-29T21:00",
+   "pm25": 7.9,
    "pollutants": {
-    "pm25": 6.9,
-    "pm10": 7.0,
-    "no2": 9.0,
-    "so2": 13.9,
-    "co": 760.0,
-    "o3": 67.0
+    "pm25": 7.9,
+    "pm10": 8.1,
+    "no2": 8.4,
+    "so2": 14.6,
+    "co": 736.0,
+    "o3": 66.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 39
+   "us_aqi": 38
   },
   {
    "id": "waqi",
