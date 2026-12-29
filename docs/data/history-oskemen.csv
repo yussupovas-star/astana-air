@@ -101,3 +101,4 @@ time,pm25,level,basis,waqi,airkaz,sensor_community,open_meteo,pm10,no2,temp,wind
 2026-12-29 21:05,28.0,yellow,модель Open-Meteo/CAMS (замеров станций нет),,,,28.0,30.4,18.7,,
 2026-12-29 21:29,,unknown,нет данных,,,,,,,,
 2026-12-29 21:47,,unknown,нет данных,,,,,,,,
+2026-12-30 01:58,18.4,yellow,модель Open-Meteo/CAMS (замеров станций нет),,,,18.4,19.5,12.1,-15.9,0.47
