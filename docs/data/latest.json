@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30 14:35",
- "pm25": 3.5,
+ "generated": "2026-12-30 14:52",
+ "pm25": 2.9,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 19,
+ "aqi": 16,
  "aqi_name": "хороший",
  "times_who": 0.2,
  "times_pdk": 0.1,
  "mean24": 4.5,
  "day_mean": 3.3,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 4.2,
+ "model_mean24": 4.5,
  "pollutants": {
-  "pm25": 3.5,
-  "pm10": 3.6,
-  "no2": 7.2,
-  "so2": 21.5,
+  "pm25": 2.9,
+  "pm10": 3.1,
+  "no2": 5.3,
+  "so2": 13.1,
   "co": 349.0,
-  "o3": 68.0
+  "o3": 72.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -42,8 +42,8 @@
  "forecast": [
   {
    "date": "2026-12-30",
-   "mean": 4.7,
-   "max": 7.6,
+   "mean": 4.2,
+   "max": 7.7,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -55,8 +55,8 @@
   },
   {
    "date": "2026-12-31",
-   "mean": 6.7,
-   "max": 10.7,
+   "mean": 6.2,
+   "max": 9.8,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -68,8 +68,8 @@
   },
   {
    "date": "2027-01-01",
-   "mean": 10.1,
-   "max": 14.3,
+   "mean": 10.5,
+   "max": 15.0,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -81,8 +81,8 @@
   },
   {
    "date": "2027-01-02",
-   "mean": 11.1,
-   "max": 15.7,
+   "mean": 11.2,
+   "max": 16.1,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -94,8 +94,8 @@
   },
   {
    "date": "2027-01-03",
-   "mean": 10.1,
-   "max": 13.0,
+   "mean": 12.6,
+   "max": 20.3,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -103,24 +103,16 @@
     "fg": "#ffffff",
     "index": 0
    },
-   "times_who": 0.7
+   "times_who": 0.8
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 3.5,
+   "pm25": 2.9,
    "diff": 0.0,
    "ratio": 1.0,
-   "flag": false
-  },
-  {
-   "id": "sensor_community",
-   "name": "Sensor.Community (народные датчики)",
-   "pm25": 4.0,
-   "diff": 0.5,
-   "ratio": 1.14,
    "flag": false
   }
  ],
@@ -135,14 +127,14 @@
    "ok": true,
    "error": null,
    "updated": "2026-12-30T14:00",
-   "pm25": 3.5,
+   "pm25": 2.9,
    "pollutants": {
-    "pm25": 3.5,
-    "pm10": 3.6,
-    "no2": 7.2,
-    "so2": 21.5,
+    "pm25": 2.9,
+    "pm10": 3.1,
+    "no2": 5.3,
+    "so2": 13.1,
     "co": 349.0,
-    "o3": 68.0
+    "o3": 72.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -166,26 +158,13 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": true,
-   "error": null,
-   "updated": "2026-12-30 14:30",
-   "pm25": 4.0,
-   "pollutants": {
-    "pm25": 4.0
-   },
-   "stations": [
-    {
-     "name": "Датчик #98310",
-     "lat": 51.11497414122,
-     "lon": 71.43156572746,
-     "pm25": 4.0,
-     "pm10": 16.6,
-     "updated": "2026-12-30 14:30",
-     "fresh": true,
-     "indoor": false
-    }
-   ],
-   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
+   "ok": false,
+   "error": "нет активных уличных датчиков",
+   "updated": null,
+   "pm25": null,
+   "pollutants": {},
+   "stations": [],
+   "note": null
   },
   {
    "id": "airkaz",
@@ -207,13 +186,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13784/file/6b337741a4cab29-12-2026-rus.rar",
-   "bulletin_date": "29.12.2026"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13792/file/6b34d3e9a17c230-12-2026-rus.rar",
+   "bulletin_date": "30.12.2026"
   }
  ]
 }
