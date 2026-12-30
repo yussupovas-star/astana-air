@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30 17:20",
- "pm25": 4.1,
+ "generated": "2026-12-30 20:43",
+ "pm25": 3.9,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 23,
+ "aqi": 22,
  "aqi_name": "хороший",
  "times_who": 0.3,
  "times_pdk": 0.1,
- "mean24": 4.6,
- "day_mean": 3.3,
+ "mean24": 4.4,
+ "day_mean": 3.4,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 4.4,
+ "model_mean24": 4.1,
  "pollutants": {
-  "pm25": 4.1,
-  "pm10": 4.1,
-  "no2": 6.9,
-  "so2": 10.3,
-  "co": 394.0,
-  "o3": 68.0
+  "pm25": 3.9,
+  "pm10": 4.0,
+  "no2": 6.5,
+  "so2": 12.6,
+  "co": 509.0,
+  "o3": 64.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -36,7 +36,7 @@
   "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
   "calm_hours": 0,
   "stagnant_hours": 0,
-  "tmin": -16,
+  "tmin": -15,
   "wind_min": 2.9
  },
  "forecast": [
@@ -110,17 +110,9 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 4.1,
+   "pm25": 3.9,
    "diff": 0.0,
    "ratio": 1.0,
-   "flag": false
-  },
-  {
-   "id": "sensor_community",
-   "name": "Sensor.Community (народные датчики)",
-   "pm25": 4.5,
-   "diff": 0.4,
-   "ratio": 1.1,
    "flag": false
   }
  ],
@@ -134,15 +126,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-30T17:00",
-   "pm25": 4.1,
+   "updated": "2026-12-30T20:00",
+   "pm25": 3.9,
    "pollutants": {
-    "pm25": 4.1,
-    "pm10": 4.1,
-    "no2": 6.9,
-    "so2": 10.3,
-    "co": 394.0,
-    "o3": 68.0
+    "pm25": 3.9,
+    "pm10": 4.0,
+    "no2": 6.5,
+    "so2": 12.6,
+    "co": 509.0,
+    "o3": 64.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -166,26 +158,13 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": true,
-   "error": null,
-   "updated": "2026-12-30 17:17",
-   "pm25": 4.5,
-   "pollutants": {
-    "pm25": 4.5
-   },
-   "stations": [
-    {
-     "name": "Датчик #98310",
-     "lat": 51.11497414122,
-     "lon": 71.43156572746,
-     "pm25": 4.5,
-     "pm10": 16.4,
-     "updated": "2026-12-30 17:17",
-     "fresh": true,
-     "indoor": false
-    }
-   ],
-   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
+   "ok": false,
+   "error": "нет активных уличных датчиков",
+   "updated": null,
+   "pm25": null,
+   "pollutants": {},
+   "stations": [],
+   "note": null
   },
   {
    "id": "airkaz",
