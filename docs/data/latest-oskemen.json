@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 21:33",
+ "generated": "2026-12-31 00:55",
  "pm25": null,
  "basis": "нет данных",
  "used": [],
@@ -15,8 +15,8 @@
  "times_who": null,
  "times_pdk": null,
  "mean24": 18.6,
- "day_mean": 18.6,
- "day_mean_basis": "по замерам за день",
+ "day_mean": null,
+ "day_mean_basis": null,
  "model_mean24": null,
  "pollutants": {},
  "advice": [

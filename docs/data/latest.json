@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30 21:33",
- "pm25": 4.1,
+ "generated": "2026-12-31 00:55",
+ "pm25": 3.7,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 23,
+ "aqi": 21,
  "aqi_name": "хороший",
- "times_who": 0.3,
+ "times_who": 0.2,
  "times_pdk": 0.1,
- "mean24": 3.8,
- "day_mean": 3.5,
- "day_mean_basis": "по замерам за день",
- "model_mean24": 4.1,
+ "mean24": 3.5,
+ "day_mean": 3.7,
+ "day_mean_basis": "по модели",
+ "model_mean24": 4.2,
  "pollutants": {
-  "pm25": 4.1,
-  "pm10": 4.2,
-  "no2": 8.3,
-  "so2": 14.9,
-  "co": 495.0,
-  "o3": 60.0
+  "pm25": 3.7,
+  "pm10": 3.7,
+  "no2": 14.3,
+  "so2": 19.9,
+  "co": 359.0,
+  "o3": 48.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -36,23 +36,10 @@
   "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
   "calm_hours": 0,
   "stagnant_hours": 0,
-  "tmin": -15,
-  "wind_min": 2.9
+  "tmin": -17,
+  "wind_min": 2.6
  },
  "forecast": [
-  {
-   "date": "2026-12-30",
-   "mean": 4.2,
-   "max": 7.7,
-   "level": {
-    "key": "green",
-    "name": "Чисто",
-    "bg": "#1f9d55",
-    "fg": "#ffffff",
-    "index": 0
-   },
-   "times_who": 0.3
-  },
   {
    "date": "2026-12-31",
    "mean": 6.2,
@@ -104,13 +91,26 @@
     "index": 0
    },
    "times_who": 0.8
+  },
+  {
+   "date": "2027-01-04",
+   "mean": 18.6,
+   "max": 19.4,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.2
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 4.1,
+   "pm25": 3.7,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -126,19 +126,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-30T21:00",
-   "pm25": 4.1,
+   "updated": "2026-12-31T00:00",
+   "pm25": 3.7,
    "pollutants": {
-    "pm25": 4.1,
-    "pm10": 4.2,
-    "no2": 8.3,
-    "so2": 14.9,
-    "co": 495.0,
-    "o3": 60.0
+    "pm25": 3.7,
+    "pm10": 3.7,
+    "no2": 14.3,
+    "so2": 19.9,
+    "co": 359.0,
+    "o3": 48.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 32
+   "us_aqi": 29
   },
   {
    "id": "waqi",
