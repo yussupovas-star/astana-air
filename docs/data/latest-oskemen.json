@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30 15:37",
- "pm25": 15.5,
+ "generated": "2026-12-30 17:20",
+ "pm25": 22.9,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#1b1b1b",
   "index": 1
  },
- "aqi": 63,
+ "aqi": 77,
  "aqi_name": "умеренный",
- "times_who": 1.0,
- "times_pdk": 0.4,
- "mean24": 19.0,
- "day_mean": 16.3,
+ "times_who": 1.5,
+ "times_pdk": 0.7,
+ "mean24": 19.3,
+ "day_mean": 17.1,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 18.5,
+ "model_mean24": 18.4,
  "pollutants": {
-  "pm25": 15.5,
-  "pm10": 15.9,
-  "no2": 16.2,
-  "so2": 32.2,
-  "co": 899.0,
-  "o3": 68.0
+  "pm25": 22.9,
+  "pm10": 23.3,
+  "no2": 24.8,
+  "so2": 38.5,
+  "co": 1450.0,
+  "o3": 54.0
  },
  "advice": [
   "Выше нормы ВОЗ, но в пределах ПДК РК.",
@@ -39,7 +39,7 @@
   "calm_hours": 24,
   "stagnant_hours": 24,
   "tmin": -20,
-  "wind_min": 0.2
+  "wind_min": 0.1
  },
  "forecast": [
   {
@@ -112,7 +112,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 15.5,
+   "pm25": 22.9,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -128,15 +128,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-30T15:00",
-   "pm25": 15.5,
+   "updated": "2026-12-30T17:00",
+   "pm25": 22.9,
    "pollutants": {
-    "pm25": 15.5,
-    "pm10": 15.9,
-    "no2": 16.2,
-    "so2": 32.2,
-    "co": 899.0,
-    "o3": 68.0
+    "pm25": 22.9,
+    "pm10": 23.3,
+    "no2": 24.8,
+    "so2": 38.5,
+    "co": 1450.0,
+    "o3": 54.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -172,9 +172,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/oskemen.php",
+   "url": "",
    "ok": false,
-   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
