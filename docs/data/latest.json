@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31 23:15",
- "pm25": 8.1,
+ "generated": "2027-01-01 01:43",
+ "pm25": 6.7,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 45,
+ "aqi": 37,
  "aqi_name": "хороший",
- "times_who": 0.5,
+ "times_who": 0.4,
  "times_pdk": 0.2,
- "mean24": 6.0,
- "day_mean": 6.0,
- "day_mean_basis": "по замерам за день",
+ "mean24": 6.5,
+ "day_mean": 6.8,
+ "day_mean_basis": "по модели",
  "model_mean24": 7.9,
  "pollutants": {
-  "pm25": 8.1,
-  "pm10": 8.5,
-  "no2": 6.9,
-  "so2": 11.0,
-  "co": 407.0,
-  "o3": 67.0
+  "pm25": 6.7,
+  "pm10": 7.2,
+  "no2": 5.2,
+  "so2": 7.6,
+  "co": 292.0,
+  "o3": 71.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -36,23 +36,10 @@
   "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
   "calm_hours": 0,
   "stagnant_hours": 0,
-  "tmin": -15,
-  "wind_min": 3.1
+  "tmin": -16,
+  "wind_min": 3.2
  },
  "forecast": [
-  {
-   "date": "2026-12-31",
-   "mean": 7.9,
-   "max": 12.7,
-   "level": {
-    "key": "green",
-    "name": "Чисто",
-    "bg": "#1f9d55",
-    "fg": "#ffffff",
-    "index": 0
-   },
-   "times_who": 0.5
-  },
   {
    "date": "2027-01-01",
    "mean": 11.0,
@@ -104,15 +91,36 @@
     "index": 2
    },
    "times_who": 2.6
+  },
+  {
+   "date": "2027-01-05",
+   "mean": 35.6,
+   "max": 45.1,
+   "level": {
+    "key": "orange",
+    "name": "Вредно для чувствительных",
+    "bg": "#f07b16",
+    "fg": "#ffffff",
+    "index": 2
+   },
+   "times_who": 2.4
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 8.1,
+   "pm25": 6.7,
    "diff": 0.0,
    "ratio": 1.0,
+   "flag": false
+  },
+  {
+   "id": "sensor_community",
+   "name": "Sensor.Community (народные датчики)",
+   "pm25": 3.2,
+   "diff": -3.5,
+   "ratio": 0.48,
    "flag": false
   }
  ],
@@ -126,19 +134,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-31T23:00",
-   "pm25": 8.1,
+   "updated": "2027-01-01T01:00",
+   "pm25": 6.7,
    "pollutants": {
-    "pm25": 8.1,
-    "pm10": 8.5,
-    "no2": 6.9,
-    "so2": 11.0,
-    "co": 407.0,
-    "o3": 67.0
+    "pm25": 6.7,
+    "pm10": 7.2,
+    "no2": 5.2,
+    "so2": 7.6,
+    "co": 292.0,
+    "o3": 71.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 43
+   "us_aqi": 44
   },
   {
    "id": "waqi",
@@ -158,21 +166,34 @@
    "name": "Sensor.Community (народные датчики)",
    "kind": "sensor",
    "url": "https://maps.sensor.community/#11/51.13/71.43",
-   "ok": false,
-   "error": "нет активных уличных датчиков",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
-   "stations": [],
-   "note": null
+   "ok": true,
+   "error": null,
+   "updated": "2027-01-01 01:42",
+   "pm25": 3.2,
+   "pollutants": {
+    "pm25": 3.2
+   },
+   "stations": [
+    {
+     "name": "Датчик #98310",
+     "lat": 51.11497414122,
+     "lon": 71.43156572746,
+     "pm25": 3.2,
+     "pm10": 13.1,
+     "updated": "2027-01-01 01:42",
+     "fresh": true,
+     "indoor": false
+    }
+   ],
+   "note": "1 датчик(ов). Дешёвые датчики завышают значения при высокой влажности и тумане."
   },
   {
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/astana.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
