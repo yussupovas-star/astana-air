@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31 20:52",
- "pm25": 20.9,
+ "generated": "2026-12-31 21:20",
+ "pm25": 20.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,20 +12,20 @@
   "fg": "#1b1b1b",
   "index": 1
  },
- "aqi": 73,
+ "aqi": 72,
  "aqi_name": "умеренный",
  "times_who": 1.4,
  "times_pdk": 0.6,
- "mean24": 16.0,
- "day_mean": 14.9,
+ "mean24": 15.6,
+ "day_mean": 15.6,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 16.2,
+ "model_mean24": 16.0,
  "pollutants": {
-  "pm25": 20.9,
-  "pm10": 21.9,
+  "pm25": 20.3,
+  "pm10": 21.5,
   "no2": 16.4,
-  "so2": 31.5,
-  "co": 1284.0,
+  "so2": 31.9,
+  "co": 1200.0,
   "o3": 67.0
  },
  "advice": [
@@ -112,7 +112,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 20.9,
+   "pm25": 20.3,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -128,14 +128,14 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2026-12-31T20:00",
-   "pm25": 20.9,
+   "updated": "2026-12-31T21:00",
+   "pm25": 20.3,
    "pollutants": {
-    "pm25": 20.9,
-    "pm10": 21.9,
+    "pm25": 20.3,
+    "pm10": 21.5,
     "no2": 16.4,
-    "so2": 31.5,
-    "co": 1284.0,
+    "so2": 31.9,
+    "co": 1200.0,
     "o3": 67.0
    },
    "stations": [],
@@ -172,9 +172,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/oskemen.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
