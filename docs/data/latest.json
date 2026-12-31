@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01 02:03",
- "pm25": 6.6,
+ "generated": "2027-01-01 04:54",
+ "pm25": 7.4,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 37,
+ "aqi": 41,
  "aqi_name": "хороший",
- "times_who": 0.4,
+ "times_who": 0.5,
  "times_pdk": 0.2,
  "mean24": 7.1,
- "day_mean": 6.7,
+ "day_mean": 6.8,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 7.9,
+ "model_mean24": 8.0,
  "pollutants": {
-  "pm25": 6.6,
-  "pm10": 7.3,
-  "no2": 4.6,
-  "so2": 6.3,
-  "co": 249.0,
-  "o3": 73.0
+  "pm25": 7.4,
+  "pm10": 8.3,
+  "no2": 3.7,
+  "so2": 5.0,
+  "co": 224.0,
+  "o3": 78.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -42,21 +42,8 @@
  "forecast": [
   {
    "date": "2027-01-01",
-   "mean": 11.0,
-   "max": 14.6,
-   "level": {
-    "key": "green",
-    "name": "Чисто",
-    "bg": "#1f9d55",
-    "fg": "#ffffff",
-    "index": 0
-   },
-   "times_who": 0.7
-  },
-  {
-   "date": "2027-01-02",
-   "mean": 12.4,
-   "max": 16.4,
+   "mean": 11.4,
+   "max": 14.2,
    "level": {
     "key": "green",
     "name": "Чисто",
@@ -67,9 +54,22 @@
    "times_who": 0.8
   },
   {
+   "date": "2027-01-02",
+   "mean": 13.5,
+   "max": 18.0,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 0.9
+  },
+  {
    "date": "2027-01-03",
-   "mean": 24.2,
-   "max": 53.6,
+   "mean": 28.5,
+   "max": 57.6,
    "level": {
     "key": "yellow",
     "name": "Умеренно",
@@ -77,12 +77,12 @@
     "fg": "#1b1b1b",
     "index": 1
    },
-   "times_who": 1.6
+   "times_who": 1.9
   },
   {
    "date": "2027-01-04",
-   "mean": 38.5,
-   "max": 49.9,
+   "mean": 46.5,
+   "max": 63.8,
    "level": {
     "key": "orange",
     "name": "Вредно для чувствительных",
@@ -90,27 +90,27 @@
     "fg": "#ffffff",
     "index": 2
    },
-   "times_who": 2.6
+   "times_who": 3.1
   },
   {
    "date": "2027-01-05",
-   "mean": 35.6,
-   "max": 45.1,
+   "mean": 34.0,
+   "max": 50.3,
    "level": {
-    "key": "orange",
-    "name": "Вредно для чувствительных",
-    "bg": "#f07b16",
-    "fg": "#ffffff",
-    "index": 2
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
    },
-   "times_who": 2.4
+   "times_who": 2.3
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 6.6,
+   "pm25": 7.4,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -118,9 +118,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 3.7,
-   "diff": -2.9,
-   "ratio": 0.56,
+   "pm25": 1.1,
+   "diff": -6.3,
+   "ratio": 0.15,
    "flag": false
   }
  ],
@@ -134,15 +134,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2027-01-01T02:00",
-   "pm25": 6.6,
+   "updated": "2027-01-01T04:00",
+   "pm25": 7.4,
    "pollutants": {
-    "pm25": 6.6,
-    "pm10": 7.3,
-    "no2": 4.6,
-    "so2": 6.3,
-    "co": 249.0,
-    "o3": 73.0
+    "pm25": 7.4,
+    "pm10": 8.3,
+    "no2": 3.7,
+    "so2": 5.0,
+    "co": 224.0,
+    "o3": 78.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -168,19 +168,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2027-01-01 01:59",
-   "pm25": 3.7,
+   "updated": "2027-01-01 04:49",
+   "pm25": 1.1,
    "pollutants": {
-    "pm25": 3.7
+    "pm25": 1.1
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 3.7,
-     "pm10": 14.2,
-     "updated": "2027-01-01 01:59",
+     "pm25": 1.1,
+     "pm10": 3.4,
+     "updated": "2027-01-01 04:49",
      "fresh": true,
      "indoor": false
     }
@@ -191,9 +191,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "",
+   "url": "https://airkaz.org/astana.php",
    "ok": false,
-   "error": "URLError: <urlopen error timed out>",
+   "error": "В Астане 8 датчиков AirKaz, но ни один не присылает свежих данных",
    "updated": null,
    "pm25": null,
    "pollutants": {},
