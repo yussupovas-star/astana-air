@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 21:13",
+ "generated": "2027-01-01 21:36",
  "pm25": 20.2,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -17,7 +17,7 @@
  "times_who": 1.3,
  "times_pdk": 0.6,
  "mean24": 18.3,
- "day_mean": 17.4,
+ "day_mean": 17.9,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 18.1,
  "pollutants": {
