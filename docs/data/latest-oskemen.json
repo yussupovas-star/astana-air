@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 04:54",
+ "generated": "2027-01-01 12:42",
  "pm25": null,
  "basis": "нет данных",
  "used": [],
@@ -14,7 +14,7 @@
  "aqi_name": "—",
  "times_who": null,
  "times_pdk": null,
- "mean24": 16.6,
+ "mean24": 17.1,
  "day_mean": null,
  "day_mean_basis": null,
  "model_mean24": null,
