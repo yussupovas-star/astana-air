@@ -16,8 +16,8 @@
  "aqi_name": "умеренный",
  "times_who": 1.3,
  "times_pdk": 0.6,
- "mean24": 13.8,
- "day_mean": 14.2,
+ "mean24": 14.2,
+ "day_mean": 14.6,
  "day_mean_basis": "по замерам за день",
  "model_mean24": 14.9,
  "pollutants": {
