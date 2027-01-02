@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-02 12:14",
- "pm25": 13.3,
+ "generated": "2027-01-02 14:21",
+ "pm25": 14.7,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 59,
+ "aqi": 61,
  "aqi_name": "умеренный",
- "times_who": 0.9,
+ "times_who": 1.0,
  "times_pdk": 0.4,
- "mean24": 16.4,
- "day_mean": 12.6,
+ "mean24": 16.2,
+ "day_mean": 13.0,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 17.4,
+ "model_mean24": 17.1,
  "pollutants": {
-  "pm25": 13.3,
-  "pm10": 14.8,
-  "no2": 6.9,
-  "so2": 8.2,
-  "co": 983.0,
-  "o3": 78.0
+  "pm25": 14.7,
+  "pm10": 16.4,
+  "no2": 8.8,
+  "so2": 13.7,
+  "co": 845.0,
+  "o3": 80.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -110,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 13.3,
+   "pm25": 14.7,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -126,15 +126,15 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2027-01-02T12:00",
-   "pm25": 13.3,
+   "updated": "2027-01-02T14:00",
+   "pm25": 14.7,
    "pollutants": {
-    "pm25": 13.3,
-    "pm10": 14.8,
-    "no2": 6.9,
-    "so2": 8.2,
-    "co": 983.0,
-    "o3": 78.0
+    "pm25": 14.7,
+    "pm10": 16.4,
+    "no2": 8.8,
+    "so2": 13.7,
+    "co": 845.0,
+    "o3": 80.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
@@ -186,13 +186,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13812/file/6b37889ed8b0501-01-2027-rus.rar",
-   "bulletin_date": "01.01.2027"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13813/file/6b38bf49b2cb402-01-2027-rus.rar",
+   "bulletin_date": "02.01.2027"
   }
  ]
 }

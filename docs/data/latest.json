@@ -1,45 +1,43 @@
 {
- "generated": "2027-01-02 12:14",
- "pm25": 15.3,
+ "generated": "2027-01-02 14:21",
+ "pm25": 14.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
  ],
  "level": {
-  "key": "yellow",
-  "name": "Умеренно",
-  "bg": "#f2c200",
-  "fg": "#1b1b1b",
-  "index": 1
+  "key": "green",
+  "name": "Чисто",
+  "bg": "#1f9d55",
+  "fg": "#ffffff",
+  "index": 0
  },
- "aqi": 63,
+ "aqi": 61,
  "aqi_name": "умеренный",
  "times_who": 1.0,
  "times_pdk": 0.4,
- "mean24": 11.7,
- "day_mean": 10.8,
+ "mean24": 11.8,
+ "day_mean": 11.4,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 13.6,
+ "model_mean24": 13.9,
  "pollutants": {
-  "pm25": 15.3,
-  "pm10": 17.6,
-  "no2": 6.4,
-  "so2": 12.9,
-  "co": 369.0,
+  "pm25": 14.3,
+  "pm10": 16.8,
+  "no2": 6.2,
+  "so2": 11.8,
+  "co": 418.0,
   "o3": 82.0
  },
  "advice": [
-  "Выше нормы ВОЗ, но в пределах ПДК РК.",
-  "Астматикам и детям — без долгих нагрузок на улице.",
-  "Проветривать коротко, по 5–10 минут."
+  "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
-  "level": "low",
-  "text": "Ветер будет разгонять дым — риск накопления смога низкий.",
-  "calm_hours": 4,
-  "stagnant_hours": 4,
-  "tmin": -16,
-  "wind_min": 1.7
+  "level": "moderate",
+  "text": "Возможен смог: слабый ветер и застой воздуха в ближайшие сутки.",
+  "calm_hours": 11,
+  "stagnant_hours": 11,
+  "tmin": -15,
+  "wind_min": 1.1
  },
  "forecast": [
   {
@@ -112,7 +110,7 @@
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 15.3,
+   "pm25": 14.3,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -120,9 +118,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 1.2,
-   "diff": -14.1,
-   "ratio": 0.08,
+   "pm25": 1.8,
+   "diff": -12.5,
+   "ratio": 0.13,
    "flag": true
   }
  ],
@@ -136,14 +134,14 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2027-01-02T12:00",
-   "pm25": 15.3,
+   "updated": "2027-01-02T14:00",
+   "pm25": 14.3,
    "pollutants": {
-    "pm25": 15.3,
-    "pm10": 17.6,
-    "no2": 6.4,
-    "so2": 12.9,
-    "co": 369.0,
+    "pm25": 14.3,
+    "pm10": 16.8,
+    "no2": 6.2,
+    "so2": 11.8,
+    "co": 418.0,
     "o3": 82.0
    },
    "stations": [],
@@ -170,19 +168,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2027-01-02 12:11",
-   "pm25": 1.2,
+   "updated": "2027-01-02 14:19",
+   "pm25": 1.8,
    "pollutants": {
-    "pm25": 1.2
+    "pm25": 1.8
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 1.2,
-     "pm10": 9.6,
-     "updated": "2027-01-02 12:11",
+     "pm25": 1.8,
+     "pm10": 10.5,
+     "updated": "2027-01-02 14:19",
      "fresh": true,
      "indoor": false
     }
@@ -209,13 +207,13 @@
    "url": "https://www.kazhydromet.kz/ru/ecology/ezhednevnyy-byulleten-sostoyaniya-vozdushnogo-basseyna-nmu",
    "ok": true,
    "error": null,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "pm25": null,
    "pollutants": {},
    "stations": [],
    "note": "Официальный бюллетень с прогнозом НМУ (архив RAR, текст не разбирается автоматически).",
-   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13812/file/6b37889ed8b0501-01-2027-rus.rar",
-   "bulletin_date": "01.01.2027"
+   "bulletin_url": "https://www.kazhydromet.kz/uploads/files_calendar/13813/file/6b38bf49b2cb402-01-2027-rus.rar",
+   "bulletin_date": "02.01.2027"
   }
  ]
 }
