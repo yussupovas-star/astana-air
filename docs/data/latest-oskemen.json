@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-03 00:10",
+ "generated": "2027-01-03 00:25",
  "pm25": 14.3,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
@@ -16,7 +16,7 @@
  "aqi_name": "умеренный",
  "times_who": 1.0,
  "times_pdk": 0.4,
- "mean24": 15.4,
+ "mean24": 15.3,
  "day_mean": 14.3,
  "day_mean_basis": "по модели",
  "model_mean24": 15.2,
@@ -32,8 +32,12 @@
   "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
-  "level": "unknown",
-  "text": "Нет прогноза погоды для оценки инверсии."
+  "level": "high",
+  "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
+  "calm_hours": 24,
+  "stagnant_hours": 24,
+  "tmin": -20,
+  "wind_min": 0.1
  },
  "forecast": [
   {
@@ -134,8 +138,7 @@
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 62,
-   "weather_error": "HTTP Error 429: Too Many Requests"
+   "us_aqi": 62
   },
   {
    "id": "waqi",
@@ -167,9 +170,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/oskemen.php",
+   "url": "",
    "ok": false,
-   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
