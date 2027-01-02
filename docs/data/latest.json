@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-02 14:35",
- "pm25": 14.3,
+ "generated": "2027-01-02 15:13",
+ "pm25": 14.8,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#ffffff",
   "index": 0
  },
- "aqi": 61,
+ "aqi": 62,
  "aqi_name": "умеренный",
  "times_who": 1.0,
  "times_pdk": 0.4,
- "mean24": 12.0,
- "day_mean": 11.8,
+ "mean24": 12.2,
+ "day_mean": 12.2,
  "day_mean_basis": "по замерам за день",
- "model_mean24": 13.9,
+ "model_mean24": 14.2,
  "pollutants": {
-  "pm25": 14.3,
-  "pm10": 16.8,
-  "no2": 6.2,
-  "so2": 11.8,
-  "co": 418.0,
-  "o3": 82.0
+  "pm25": 14.8,
+  "pm10": 17.4,
+  "no2": 7.7,
+  "so2": 12.3,
+  "co": 479.0,
+  "o3": 80.0
  },
  "advice": [
   "Можно проветривать и гулять без ограничений."
@@ -34,16 +34,16 @@
  "smog": {
   "level": "moderate",
   "text": "Возможен смог: слабый ветер и застой воздуха в ближайшие сутки.",
-  "calm_hours": 11,
-  "stagnant_hours": 11,
+  "calm_hours": 12,
+  "stagnant_hours": 12,
   "tmin": -15,
-  "wind_min": 1.1
+  "wind_min": 0.1
  },
  "forecast": [
   {
    "date": "2027-01-02",
-   "mean": 15.5,
-   "max": 19.7,
+   "mean": 15.6,
+   "max": 19.8,
    "level": {
     "key": "yellow",
     "name": "Умеренно",
@@ -55,8 +55,8 @@
   },
   {
    "date": "2027-01-03",
-   "mean": 33.2,
-   "max": 67.1,
+   "mean": 29.3,
+   "max": 51.5,
    "level": {
     "key": "yellow",
     "name": "Умеренно",
@@ -64,12 +64,12 @@
     "fg": "#1b1b1b",
     "index": 1
    },
-   "times_who": 2.2
+   "times_who": 2.0
   },
   {
    "date": "2027-01-04",
-   "mean": 45.4,
-   "max": 65.2,
+   "mean": 48.2,
+   "max": 94.5,
    "level": {
     "key": "orange",
     "name": "Вредно для чувствительных",
@@ -77,40 +77,40 @@
     "fg": "#ffffff",
     "index": 2
    },
-   "times_who": 3.0
+   "times_who": 3.2
   },
   {
    "date": "2027-01-05",
-   "mean": 40.8,
-   "max": 57.5,
+   "mean": 64.0,
+   "max": 92.4,
    "level": {
-    "key": "orange",
-    "name": "Вредно для чувствительных",
-    "bg": "#f07b16",
+    "key": "red",
+    "name": "Вредно",
+    "bg": "#d62828",
     "fg": "#ffffff",
-    "index": 2
+    "index": 3
    },
-   "times_who": 2.7
+   "times_who": 4.3
   },
   {
    "date": "2027-01-06",
-   "mean": 38.1,
-   "max": 52.3,
+   "mean": 34.2,
+   "max": 77.5,
    "level": {
-    "key": "orange",
-    "name": "Вредно для чувствительных",
-    "bg": "#f07b16",
-    "fg": "#ffffff",
-    "index": 2
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
    },
-   "times_who": 2.5
+   "times_who": 2.3
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 14.3,
+   "pm25": 14.8,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -118,9 +118,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 1.6,
+   "pm25": 2.1,
    "diff": -12.7,
-   "ratio": 0.11,
+   "ratio": 0.14,
    "flag": true
   }
  ],
@@ -134,19 +134,19 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2027-01-02T14:00",
-   "pm25": 14.3,
+   "updated": "2027-01-02T15:00",
+   "pm25": 14.8,
    "pollutants": {
-    "pm25": 14.3,
-    "pm10": 16.8,
-    "no2": 6.2,
-    "so2": 11.8,
-    "co": 418.0,
-    "o3": 82.0
+    "pm25": 14.8,
+    "pm10": 17.4,
+    "no2": 7.7,
+    "so2": 12.3,
+    "co": 479.0,
+    "o3": 80.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 59
+   "us_aqi": 60
   },
   {
    "id": "waqi",
@@ -168,19 +168,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2027-01-02 14:30",
-   "pm25": 1.6,
+   "updated": "2027-01-02 15:11",
+   "pm25": 2.1,
    "pollutants": {
-    "pm25": 1.6
+    "pm25": 2.1
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 1.6,
-     "pm10": 6.7,
-     "updated": "2027-01-02 14:30",
+     "pm25": 2.1,
+     "pm10": 16.5,
+     "updated": "2027-01-02 15:11",
      "fresh": true,
      "indoor": false
     }
