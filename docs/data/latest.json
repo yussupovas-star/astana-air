@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-02 20:52",
- "pm25": 19.6,
+ "generated": "2027-01-03 00:10",
+ "pm25": 17.8,
  "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
  "used": [
   "open_meteo"
@@ -12,21 +12,21 @@
   "fg": "#1b1b1b",
   "index": 1
  },
- "aqi": 71,
+ "aqi": 67,
  "aqi_name": "умеренный",
- "times_who": 1.3,
- "times_pdk": 0.6,
- "mean24": 14.2,
- "day_mean": 14.6,
- "day_mean_basis": "по замерам за день",
- "model_mean24": 14.9,
+ "times_who": 1.2,
+ "times_pdk": 0.5,
+ "mean24": 14.9,
+ "day_mean": 17.8,
+ "day_mean_basis": "по модели",
+ "model_mean24": 15.9,
  "pollutants": {
-  "pm25": 19.6,
-  "pm10": 22.2,
-  "no2": 11.8,
-  "so2": 16.1,
-  "co": 686.0,
-  "o3": 75.0
+  "pm25": 17.8,
+  "pm10": 20.3,
+  "no2": 8.7,
+  "so2": 11.3,
+  "co": 457.0,
+  "o3": 78.0
  },
  "advice": [
   "Выше нормы ВОЗ, но в пределах ПДК РК.",
@@ -34,27 +34,10 @@
   "Проветривать коротко, по 5–10 минут."
  ],
  "smog": {
-  "level": "high",
-  "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
-  "calm_hours": 13,
-  "stagnant_hours": 13,
-  "tmin": -16,
-  "wind_min": 0.2
+  "level": "unknown",
+  "text": "Нет прогноза погоды для оценки инверсии."
  },
  "forecast": [
-  {
-   "date": "2027-01-02",
-   "mean": 15.6,
-   "max": 19.8,
-   "level": {
-    "key": "yellow",
-    "name": "Умеренно",
-    "bg": "#f2c200",
-    "fg": "#1b1b1b",
-    "index": 1
-   },
-   "times_who": 1.0
-  },
   {
    "date": "2027-01-03",
    "mean": 29.3,
@@ -106,13 +89,26 @@
     "index": 1
    },
    "times_who": 2.3
+  },
+  {
+   "date": "2027-01-07",
+   "mean": 18.3,
+   "max": 19.7,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.2
   }
  ],
  "discrepancies": [
   {
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
-   "pm25": 19.6,
+   "pm25": 17.8,
    "diff": 0.0,
    "ratio": 1.0,
    "flag": false
@@ -120,9 +116,9 @@
   {
    "id": "sensor_community",
    "name": "Sensor.Community (народные датчики)",
-   "pm25": 1.5,
-   "diff": -18.1,
-   "ratio": 0.08,
+   "pm25": 1.3,
+   "diff": -16.5,
+   "ratio": 0.07,
    "flag": true
   }
  ],
@@ -136,19 +132,20 @@
    "url": "https://open-meteo.com/en/docs/air-quality-api",
    "ok": true,
    "error": null,
-   "updated": "2027-01-02T20:00",
-   "pm25": 19.6,
+   "updated": "2027-01-03T00:00",
+   "pm25": 17.8,
    "pollutants": {
-    "pm25": 19.6,
-    "pm10": 22.2,
-    "no2": 11.8,
-    "so2": 16.1,
-    "co": 686.0,
-    "o3": 75.0
+    "pm25": 17.8,
+    "pm10": 20.3,
+    "no2": 8.7,
+    "so2": 11.3,
+    "co": 457.0,
+    "o3": 78.0
    },
    "stations": [],
    "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
-   "us_aqi": 61
+   "us_aqi": 63,
+   "weather_error": "HTTP Error 429: Too Many Requests"
   },
   {
    "id": "waqi",
@@ -170,19 +167,19 @@
    "url": "https://maps.sensor.community/#11/51.13/71.43",
    "ok": true,
    "error": null,
-   "updated": "2027-01-02 20:48",
-   "pm25": 1.5,
+   "updated": "2027-01-03 00:05",
+   "pm25": 1.3,
    "pollutants": {
-    "pm25": 1.5
+    "pm25": 1.3
    },
    "stations": [
     {
      "name": "Датчик #98310",
      "lat": 51.11497414122,
      "lon": 71.43156572746,
-     "pm25": 1.5,
-     "pm10": 6.3,
-     "updated": "2027-01-02 20:48",
+     "pm25": 1.3,
+     "pm10": 12.8,
+     "updated": "2027-01-03 00:05",
      "fresh": true,
      "indoor": false
     }
