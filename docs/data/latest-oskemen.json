@@ -1,33 +1,121 @@
 {
- "generated": "2027-01-02 05:15",
- "pm25": null,
- "basis": "нет данных",
- "used": [],
+ "generated": "2027-01-02 12:14",
+ "pm25": 13.3,
+ "basis": "модель Open-Meteo/CAMS (замеров станций нет)",
+ "used": [
+  "open_meteo"
+ ],
  "level": {
-  "key": "unknown",
-  "name": "Нет данных",
-  "bg": "#8a8f98",
+  "key": "green",
+  "name": "Чисто",
+  "bg": "#1f9d55",
   "fg": "#ffffff",
-  "index": -1
+  "index": 0
  },
- "aqi": null,
- "aqi_name": "—",
- "times_who": null,
- "times_pdk": null,
- "mean24": 16.8,
- "day_mean": 12.4,
+ "aqi": 59,
+ "aqi_name": "умеренный",
+ "times_who": 0.9,
+ "times_pdk": 0.4,
+ "mean24": 16.4,
+ "day_mean": 12.6,
  "day_mean_basis": "по замерам за день",
- "model_mean24": null,
- "pollutants": {},
+ "model_mean24": 17.4,
+ "pollutants": {
+  "pm25": 13.3,
+  "pm10": 14.8,
+  "no2": 6.9,
+  "so2": 8.2,
+  "co": 983.0,
+  "o3": 78.0
+ },
  "advice": [
-  "Нет данных — ориентируйтесь на aqicn.org."
+  "Можно проветривать и гулять без ограничений."
  ],
  "smog": {
-  "level": "unknown",
-  "text": "Нет прогноза погоды для оценки инверсии."
+  "level": "high",
+  "text": "Высокий риск смога: штиль, сильный мороз и низкая «крышка» воздуха (инверсия) — дым ТЭЦ и печей будет копиться.",
+  "calm_hours": 24,
+  "stagnant_hours": 24,
+  "tmin": -21,
+  "wind_min": 0.1
  },
- "forecast": [],
- "discrepancies": [],
+ "forecast": [
+  {
+   "date": "2027-01-02",
+   "mean": 15.0,
+   "max": 18.2,
+   "level": {
+    "key": "green",
+    "name": "Чисто",
+    "bg": "#1f9d55",
+    "fg": "#ffffff",
+    "index": 0
+   },
+   "times_who": 1.0
+  },
+  {
+   "date": "2027-01-03",
+   "mean": 15.9,
+   "max": 23.2,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.1
+  },
+  {
+   "date": "2027-01-04",
+   "mean": 17.2,
+   "max": 22.2,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.1
+  },
+  {
+   "date": "2027-01-05",
+   "mean": 16.6,
+   "max": 25.3,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.1
+  },
+  {
+   "date": "2027-01-06",
+   "mean": 17.7,
+   "max": 23.2,
+   "level": {
+    "key": "yellow",
+    "name": "Умеренно",
+    "bg": "#f2c200",
+    "fg": "#1b1b1b",
+    "index": 1
+   },
+   "times_who": 1.2
+  }
+ ],
+ "discrepancies": [
+  {
+   "id": "open_meteo",
+   "name": "Open-Meteo (модель CAMS)",
+   "pm25": 13.3,
+   "diff": 0.0,
+   "ratio": 1.0,
+   "flag": false
+  }
+ ],
  "model_bias": null,
  "city": "Усть-Каменогорск",
  "sources": [
@@ -35,14 +123,22 @@
    "id": "open_meteo",
    "name": "Open-Meteo (модель CAMS)",
    "kind": "model",
-   "url": "",
-   "ok": false,
-   "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-   "updated": null,
-   "pm25": null,
-   "pollutants": {},
+   "url": "https://open-meteo.com/en/docs/air-quality-api",
+   "ok": true,
+   "error": null,
+   "updated": "2027-01-02T12:00",
+   "pm25": 13.3,
+   "pollutants": {
+    "pm25": 13.3,
+    "pm10": 14.8,
+    "no2": 6.9,
+    "so2": 8.2,
+    "co": 983.0,
+    "o3": 78.0
+   },
    "stations": [],
-   "note": null
+   "note": "Модельная оценка, а не замер. Зимой обычно занижает городской смог.",
+   "us_aqi": 66
   },
   {
    "id": "waqi",
@@ -74,9 +170,9 @@
    "id": "airkaz",
    "name": "AirKaz.org (датчики по районам)",
    "kind": "sensor",
-   "url": "https://airkaz.org/oskemen.php",
+   "url": "",
    "ok": false,
-   "error": "В Усть-Каменогорске 4 датчиков AirKaz, но ни один не присылает свежих данных",
+   "error": "URLError: <urlopen error timed out>",
    "updated": null,
    "pm25": null,
    "pollutants": {},
